@@ -204,7 +204,7 @@ New files named `tests/<area>.test.mjs` are picked up automatically by `npm test
 The rules come from [AGENTS.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/AGENTS.md), [CAPABILITY_MATRIX.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CAPABILITY_MATRIX.md) and [RELEASE_ACCEPTANCE.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/RELEASE_ACCEPTANCE.md):
 
 1. **"Implemented" = code exists and the cited local checks pass.** It does not mean complete Figma parity, an installed update, a merged branch or a public release (CAPABILITY_MATRIX header).
-2. **Visual matching ≠ feature completeness.** Do not present placeholders as finished or claim exact parity without verification against the live Figma UI (AGENTS.md). Screenshot baselines detect later regressions; they are not proof that the baseline matches Figma.
+2. **Visual checks do not establish feature completeness.** Do not present placeholders as finished or promise complete equivalence with another product. Screenshot baselines detect later regressions; they do not establish compatibility or legal clearance.
 3. **Keep evidence classes separate:** source change, local test pass, packaged build, locally installed build, published release. The capability matrix has separate columns (Engine/MCP, Interactive UI, Visual evidence, Installed/released).
 4. **Record PASS / FAIL / NOT RUN / NOT CERTIFIED explicitly**, with test counts and the location of raw logs (typically under git-ignored `.local/…`). A failing gate is reported as failing, not relaxed (e.g. the 2026-10-30 responsiveness FAIL at 199.2 ms p95 was recorded before the later 58.4 ms PASS).
 5. **Gap tally discipline:** `docs/TT-Design-System-Gaps.md` keeps completed items struck through with a dated resolution and evidence; local fixes are distinguished from shipped changes.
@@ -240,7 +240,7 @@ From [RELEASE_ACCEPTANCE.md](https://github.com/ninefingerwoodshop-ops/pixlprfct
 - [Build-System](Build-System) — `build:editor`, `web/pkg`, `dist/`
 - [Rust-Document-Engine](Rust-Document-Engine)
 - [Cloud-API-and-Database](Cloud-API-and-Database), [Self-Hosted-Server](Self-Hosted-Server)
-- [Figma-Parity-Requirements](Figma-Parity-Requirements) — the reference/verification rules
+- [Interface-Design-Guidelines](Interface-Design-Guidelines) — the reference/verification rules
 - [Contributing-and-Conventions](Contributing-and-Conventions)
 
 ## Source of truth

@@ -15,7 +15,7 @@ How changes get into PixlPrfct and the conventions the codebase follows. **Every
 ## Workflow
 
 1. Fork / branch.
-2. Read [AGENTS.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/AGENTS.md) and [Figma Parity Requirements](Figma-Parity-Requirements) before any UI work.
+2. Read [AGENTS.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/AGENTS.md) and [Interface Design Guidelines](Interface-Design-Guidelines) before any UI work.
 3. Implement with tests (Rust `#[cfg(test)]`, `tests/*.test.mjs`, and `tests/browser/*.spec.mjs` for UI workflows).
 4. Run the full check set (see [Getting Started §4](Getting-Started#4-run-the-checks)):
    `npm run build`, `npm test`, `npm run lint`, `npm run typecheck`, `npm run test:browser`, `node scripts/generate-editor-api.mjs --check`, `cargo fmt --all --check`, `cargo clippy --all-targets --all-features -- -D warnings`.
@@ -85,7 +85,7 @@ Summary of the license intent: you may use the editor commercially and sell what
 
 ## Related pages
 
-[Getting Started](Getting-Started) · [Testing and Verification](Testing-and-Verification) · [CI/CD and Releases](CI-CD-and-Releases) · [Figma Parity Requirements](Figma-Parity-Requirements)
+[Getting Started](Getting-Started) · [Testing and Verification](Testing-and-Verification) · [CI/CD and Releases](CI-CD-and-Releases) · [Interface Design Guidelines](Interface-Design-Guidelines)
 
 ## Source of truth
 

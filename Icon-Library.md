@@ -134,7 +134,7 @@ Other consumers reference icons **by name**, not by inserting geometry:
 
 ## Territory Track coverage
 
-PixlPrfct is used to design Territory Track, so the library also acts as a semantic replacement for every named icon that the Territory Track web app (TerritoryIQ, Angular) and iOS app reference. These counterparts are drawn in the PixlPrfct style. They are not copies of Phosphor, Lucide or SF Symbols artwork.
+PixlPrfct is used to design Territory Track, so the library also acts as a semantic replacement for every named icon that the Territory Track web app (TerritoryIQ, Angular) and iOS app reference. The manifest maps referenced names to library entries. Mapping coverage and rendering tests do not establish the provenance or legal clearance of every drawing; preserve the published license and attribution notices.
 
 `territory-track.json` (schemaVersion 1) contains:
 

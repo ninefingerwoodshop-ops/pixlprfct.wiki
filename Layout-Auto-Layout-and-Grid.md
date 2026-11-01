@@ -218,7 +218,7 @@ Rust has only three unit tests (`src/lib.rs` `mod tests`); layout is verified th
 
 ## Related pages
 
-[Canvas-Tools-and-Editing](Canvas-Tools-and-Editing) · [Rust-Document-Engine](Rust-Document-Engine) · [Document-Model-and-File-Format](Document-Model-and-File-Format) · [Rendering-and-Export](Rendering-and-Export) · [Components-Variants-and-Slots](Components-Variants-and-Slots) · [Styles-Variables-and-Paints](Styles-Variables-and-Paints) · [Import-Figma-and-SVG](Import-Figma-and-SVG) · [Figma-Parity-Requirements](Figma-Parity-Requirements) · [Testing-and-Verification](Testing-and-Verification)
+[Canvas-Tools-and-Editing](Canvas-Tools-and-Editing) · [Rust-Document-Engine](Rust-Document-Engine) · [Document-Model-and-File-Format](Document-Model-and-File-Format) · [Rendering-and-Export](Rendering-and-Export) · [Components-Variants-and-Slots](Components-Variants-and-Slots) · [Styles-Variables-and-Paints](Styles-Variables-and-Paints) · [Import-Figma-and-SVG](Import-Figma-and-SVG) · [Interface-Design-Guidelines](Interface-Design-Guidelines) · [Testing-and-Verification](Testing-and-Verification)
 
 ## Source of truth
 

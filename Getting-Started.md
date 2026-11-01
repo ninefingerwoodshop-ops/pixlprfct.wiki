@@ -144,7 +144,7 @@ Screenshot baselines are compared only on macOS 15 (1440×1000, dark, reduced mo
 | Accounts, teams, permissions | `server/*.mjs` | [Self-Hosted Server](Self-Hosted-Server) |
 | Packaging/installers | `desktop/`, `scripts/desktop/` | [Desktop App](Desktop-App), [CI/CD and Releases](CI-CD-and-Releases) |
 
-Before any UI change, read [Figma Parity Requirements](Figma-Parity-Requirements) — matching the live Figma UI is a standing product requirement.
+Before any UI change, read [Interface Design Guidelines](Interface-Design-Guidelines) — use shared controls and verify their behavior, accessibility and consistency.
 
 ## Troubleshooting
 

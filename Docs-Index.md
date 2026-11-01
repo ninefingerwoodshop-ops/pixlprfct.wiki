@@ -17,21 +17,21 @@ Every pre-existing document in the repo, what kind of document it is, and which 
 | File | Type | Summary | Wiki home |
 | --- | --- | --- | --- |
 | [README.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/README.md) | Guide/Log | ~75 KB feature-by-feature behavior description, run instructions, limits | [Home](Home), feature pages |
-| [AGENTS.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/AGENTS.md) | Policy | Figma-facsimile requirement; gap-tally rules | [Figma Parity Requirements](Figma-Parity-Requirements) |
+| [AGENTS.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/AGENTS.md) | Policy | Interface requirements; gap-tally rules | [Interface Design Guidelines](Interface-Design-Guidelines) |
 | [CONTRIBUTING.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/CONTRIBUTING.md) | Policy | PR process, full check list, branch protection, site rules | [Contributing and Conventions](Contributing-and-Conventions) |
 | [CODE_SIGNING.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/CODE_SIGNING.md) | Policy | Signing status (unsigned Windows previews; SignPath pending) | [CI/CD and Releases](CI-CD-and-Releases) |
 | [PRIVACY.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/PRIVACY.md) | Policy | Local data, fonts/network requests, team server data | [Desktop App](Desktop-App), [Hosting Modes](Hosting-Modes) |
 | [SECURITY.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/SECURITY.md) | Policy | Private advisory reporting | [Contributing and Conventions](Contributing-and-Conventions) |
 | [PROJECT_IDEAS.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/PROJECT_IDEAS.md) | Snapshot | Saved direction and resume notes (2026-10-28) | [Project Status and Roadmap](Project-Status-and-Roadmap) |
 | `roadmap.json` | Reference | Implemented/remaining scope, latest verification counts | [Project Status and Roadmap](Project-Status-and-Roadmap) |
-| `inspector-parity.json` | Reference | Observed Figma inspector controls per selection type | [Figma Parity Requirements](Figma-Parity-Requirements) |
+| `inspector-parity.json` | Reference | Observed Figma inspector controls per selection type | [Interface Design Guidelines](Interface-Design-Guidelines) |
 | [LICENSE](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/LICENSE) | Policy | Pixel Perfect Community License 1.0 | [Contributing and Conventions](Contributing-and-Conventions) |
 
 ## `docs/`
 
 | File | Type | Summary | Wiki home |
 | --- | --- | --- | --- |
-| [FIGMA_UI_REFERENCE.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/FIGMA_UI_REFERENCE.md) | Reference/Log | Live-Figma measurements by feature; approved extensions | [Figma Parity Requirements](Figma-Parity-Requirements) |
+| [FIGMA_UI_REFERENCE.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/FIGMA_UI_REFERENCE.md) | Reference/Log | Live-Figma measurements by feature; approved extensions | [Interface Design Guidelines](Interface-Design-Guidelines) |
 | [CAPABILITY_MATRIX.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CAPABILITY_MATRIX.md) | Log | Status source for roadmap: engine / UI / visual / installed per capability | [Project Status and Roadmap](Project-Status-and-Roadmap), [Testing and Verification](Testing-and-Verification) |
 | [TT-Design-System-Gaps.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/TT-Design-System-Gaps.md) | Log | Running gap tally: A = TerritoryIQ token gaps, B = PixlPrfct limitations | [Project Status and Roadmap](Project-Status-and-Roadmap) |
 | [PROJECT_EVALUATION_2026-10-30.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/PROJECT_EVALUATION_2026-10-30.md) | Snapshot | Independent-style evaluation at alpha.10 with P1/P2 findings and follow-ups | [Project Status and Roadmap](Project-Status-and-Roadmap) |
@@ -63,7 +63,7 @@ Every pre-existing document in the repo, what kind of document it is, and which 
 | [GRID_WORKFLOW_REVIEW.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/GRID_WORKFLOW_REVIEW.md) | Log | Hands-on grid walkthrough and follow-ups | [Layout, Auto Layout and Grid](Layout-Auto-Layout-and-Grid) |
 | [frames-auto-layout-comparison.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/frames-auto-layout-comparison.md) | Reference | Measured Figma frame/auto-layout behavior | [Layout, Auto Layout and Grid](Layout-Auto-Layout-and-Grid) |
 | [grouping-comparison.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/grouping-comparison.md) | Reference | Measured Figma grouping behavior | [Canvas Tools and Editing](Canvas-Tools-and-Editing) |
-| [RIGHT_DRAWER_AUDIT.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/RIGHT_DRAWER_AUDIT.md) | Log | Inspector geometry audit | [Figma Parity Requirements](Figma-Parity-Requirements) |
+| [RIGHT_DRAWER_AUDIT.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/RIGHT_DRAWER_AUDIT.md) | Log | Inspector geometry audit | [Interface Design Guidelines](Interface-Design-Guidelines) |
 | [EFFECTS_GUIDES_AUDIT.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/EFFECTS_GUIDES_AUDIT.md) | Log | Effects and layout guides audit | [Styles, Variables and Paints](Styles-Variables-and-Paints) |
 | [accessibility-review-2026-10-26.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/accessibility-review-2026-10-26.md) | Snapshot | WCAG 2.1 A/AA audit and remaining work | [Testing and Verification](Testing-and-Verification) |
 | `accessibility-scan-2026-10-26.json` | Reference | Raw scan output for the audit | — |

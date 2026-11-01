@@ -295,7 +295,7 @@ Tests load the real WASM (`web/pkg/pixlprfct_core.js`), so run `npm run build:ed
 
 ## Related pages
 
-[Web-Editor-Architecture](Web-Editor-Architecture) · [Rust-Document-Engine](Rust-Document-Engine) · [Document-Model-and-File-Format](Document-Model-and-File-Format) · [Layout-Auto-Layout-and-Grid](Layout-Auto-Layout-and-Grid) · [Import-Figma-and-SVG](Import-Figma-and-SVG) · [Rendering-and-Export](Rendering-and-Export) · [Components-Variants-and-Slots](Components-Variants-and-Slots) · [Styles-Variables-and-Paints](Styles-Variables-and-Paints) · [Figma-Parity-Requirements](Figma-Parity-Requirements) · [Testing-and-Verification](Testing-and-Verification)
+[Web-Editor-Architecture](Web-Editor-Architecture) · [Rust-Document-Engine](Rust-Document-Engine) · [Document-Model-and-File-Format](Document-Model-and-File-Format) · [Layout-Auto-Layout-and-Grid](Layout-Auto-Layout-and-Grid) · [Import-Figma-and-SVG](Import-Figma-and-SVG) · [Rendering-and-Export](Rendering-and-Export) · [Components-Variants-and-Slots](Components-Variants-and-Slots) · [Styles-Variables-and-Paints](Styles-Variables-and-Paints) · [Interface-Design-Guidelines](Interface-Design-Guidelines) · [Testing-and-Verification](Testing-and-Verification)
 
 ## Source of truth
 

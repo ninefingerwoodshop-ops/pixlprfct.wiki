@@ -174,7 +174,7 @@ flowchart LR
 
 ## Related pages
 
-[Components-Variants-and-Slots](Components-Variants-and-Slots) · [Styles-Variables-and-Paints](Styles-Variables-and-Paints) · [Rendering-and-Export](Rendering-and-Export) · [SVG-Animator](SVG-Animator) · [Web-Editor-Architecture](Web-Editor-Architecture) · [Figma-Parity-Requirements](Figma-Parity-Requirements) · [Testing-and-Verification](Testing-and-Verification)
+[Components-Variants-and-Slots](Components-Variants-and-Slots) · [Styles-Variables-and-Paints](Styles-Variables-and-Paints) · [Rendering-and-Export](Rendering-and-Export) · [SVG-Animator](SVG-Animator) · [Web-Editor-Architecture](Web-Editor-Architecture) · [Interface-Design-Guidelines](Interface-Design-Guidelines) · [Testing-and-Verification](Testing-and-Verification)
 
 ## Source of truth
 

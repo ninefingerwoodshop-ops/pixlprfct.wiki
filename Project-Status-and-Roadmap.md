@@ -1,18 +1,18 @@
 # Project Status and Roadmap
 
-**PixlPrfct is a substantial, functional alpha (v0.1.1-alpha.19, Windows preview releases) with a credible editor foundation — not yet a dependable Figma replacement.** The project's own evaluation sets the priority as preserving users' work and proving complete daily workflows before adding breadth. This page consolidates status from `roadmap.json`, [CAPABILITY_MATRIX.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CAPABILITY_MATRIX.md), [PROJECT_EVALUATION_2026-10-30.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/PROJECT_EVALUATION_2026-10-30.md) and the [gap tally](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/TT-Design-System-Gaps.md) as of 2026-11-01.
+**PixlPrfct is an early design and animation editor (v0.1.1-alpha.20, Windows preview release) with known limitations.** The project's own evaluation sets the priority as preserving users' work and proving complete daily workflows before adding breadth. This page consolidates status from `roadmap.json`, [CAPABILITY_MATRIX.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CAPABILITY_MATRIX.md), [PROJECT_EVALUATION_2026-10-30.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/PROJECT_EVALUATION_2026-10-30.md) and the [gap tally](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/TT-Design-System-Gaps.md) as of 2026-11-01.
 
 ## At a glance
 
 | | |
 | --- | --- |
-| **Version** | `0.1.1-alpha.19` (`package.json`); Windows prerelease builds on GitHub Releases |
-| **Objective** (`roadmap.json`) | "Browser-first Figma replacement with a Rust document engine" |
-| **Completion policy** | "Individual feature deployments are progress, not completion of the replacement." |
+| **Version** | `0.1.1-alpha.20` (`package.json`); Windows prerelease builds on GitHub Releases |
+| **Product direction** | Browser-first interface design, prototyping and vector animation |
+| **Completion policy** | Individual feature releases do not establish completeness or compatibility with every external workflow. |
 | **Implemented items** | 110 entries in `roadmap.json.implemented` |
 | **Remaining items** | 12 entries in `roadmap.json.remaining` |
 | **Last full verification** | 2026-10-30: 3 Rust + 978–985 JS tests, 20–23 Chromium scenarios, 10 reviewed macOS baselines, 100 commands / 51 models / 14 MCP tools in the catalog |
-| **Performance gate** | 727-layer document: 54.2 ms median / 58.4 ms p95 (budget 100 ms p95) — passes; 16.7 ms frame objective (B33) still open |
+| **Performance gate** | Latest recorded cross-environment p95: Linux 142–148.7 ms; macOS 219.3–221.4 ms, above the 100 ms target. Earlier local passing measurements do not close B33. |
 | **Human pilot** | Planned ([PILOT_PLAN.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/PILOT_PLAN.md)); **0 participants** so far |
 
 ## Where the docs say it stands
@@ -25,7 +25,7 @@ flowchart LR
     P[Local persistence with<br/>version-aware writes + recovery]
   end
   subgraph Working but partial
-    F[Figma UI parity]
+    F[Interface consistency and validation]
     TM[Team workflows<br/>self-hosted]
     M[MCP agent editing]
     A[SVG Animator]
@@ -52,9 +52,11 @@ flowchart LR
 
 See [CI/CD and Releases](CI-CD-and-Releases) for the per-release table.
 
-## Remaining scope (`roadmap.json.remaining`)
+## Remaining scope
 
-1. Complete measured Figma visual and workflow parity across all equivalent tools, states and menus
+The [public roadmap](https://ninefingerwoodshop-ops.github.io/pixlprfct/roadmap.html) separates current capabilities from proposals. The list below summarizes the older detailed backlog; dated evaluation notes take precedence for current verification status.
+
+1. Complete interface and workflow verification across supported tools, states and menus
 2. Advanced typography (rich text, links); complete variable/style picker and metadata workflows
 3. Broader SVG import and external vector clipboard interoperability
 4. Masks, Boolean operations, advanced corner smoothing, slices
@@ -112,7 +114,7 @@ From [PROJECT_EVALUATION_2026-10-30.md](https://github.com/ninefingerwoodshop-op
 
 ## Related pages
 
-[Home](Home) · [Figma Parity Requirements](Figma-Parity-Requirements) · [Testing and Verification](Testing-and-Verification) · [CI/CD and Releases](CI-CD-and-Releases) · [Docs Index](Docs-Index)
+[Home](Home) · [Interface Design Guidelines](Interface-Design-Guidelines) · [Testing and Verification](Testing-and-Verification) · [CI/CD and Releases](CI-CD-and-Releases) · [Docs Index](Docs-Index)
 
 ## Source of truth
 

@@ -35,6 +35,6 @@
 - [Testing & Verification](Testing-and-Verification)
 - [CI/CD & Releases](CI-CD-and-Releases)
 - [Contributing & Conventions](Contributing-and-Conventions)
-- [Figma Parity Requirements](Figma-Parity-Requirements)
+- [Interface Design Guidelines](Interface-Design-Guidelines)
 - [Project Status & Roadmap](Project-Status-and-Roadmap)
 - [Docs Index](Docs-Index)

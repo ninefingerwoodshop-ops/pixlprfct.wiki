@@ -192,7 +192,7 @@ From code and docs: colors are opaque hex (alpha lives in paint/stop opacity, no
 
 ## Related pages
 
-[Rendering-and-Export](Rendering-and-Export) · [Components-Variants-and-Slots](Components-Variants-and-Slots) · [Prototyping-Behaviors-and-Controls](Prototyping-Behaviors-and-Controls) (control style variables) · [Document-Model-and-File-Format](Document-Model-and-File-Format) · [Rust-Document-Engine](Rust-Document-Engine) · [Teams-Libraries-and-Collaboration](Teams-Libraries-and-Collaboration) · [Import-Figma-and-SVG](Import-Figma-and-SVG) · [Figma-Parity-Requirements](Figma-Parity-Requirements)
+[Rendering-and-Export](Rendering-and-Export) · [Components-Variants-and-Slots](Components-Variants-and-Slots) · [Prototyping-Behaviors-and-Controls](Prototyping-Behaviors-and-Controls) (control style variables) · [Document-Model-and-File-Format](Document-Model-and-File-Format) · [Rust-Document-Engine](Rust-Document-Engine) · [Teams-Libraries-and-Collaboration](Teams-Libraries-and-Collaboration) · [Import-Figma-and-SVG](Import-Figma-and-SVG) · [Interface-Design-Guidelines](Interface-Design-Guidelines)
 
 ## Source of truth
 

@@ -78,7 +78,7 @@ pixlprfct/
 | `LICENSE` | Pixel Perfect Community License 1.0 (source-available) |
 | `README.md` | Long feature log (~75 KB). Good for behavior details; this wiki is the structured entry point |
 | `CONTRIBUTING.md`, `SECURITY.md`, `PRIVACY.md`, `CODE_SIGNING.md` | Policies |
-| `AGENTS.md` | Figma-facsimile requirement + gap-tally rules (see [Figma Parity Requirements](Figma-Parity-Requirements)) |
+| `AGENTS.md` | Interface requirements + gap-tally rules (see [Interface Design Guidelines](Interface-Design-Guidelines)) |
 
 ## `src/` — Rust engine
 

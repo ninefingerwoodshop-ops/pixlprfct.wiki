@@ -1,6 +1,6 @@
 # PixlPrfct Engineering Wiki
 
-**PixlPrfct (Pixel Perfect) is a browser-first design editor that deliberately replicates Figma's Design UI, built on a Rust document engine compiled to WebAssembly.** The same editor runs as a static site, a Cloudflare/Sites app, a self-hosted team server and an Electron desktop app, and AI agents can edit designs through an MCP server. Current version: **0.1.1-alpha.19** — a substantial, functional alpha, not yet a dependable Figma replacement.
+**PixlPrfct (Pixel Perfect) is a browser-first editor for interface design, prototypes and vector animation, built on a Rust document engine compiled to WebAssembly.** The same editor runs as a static site, a Cloudflare/Sites app, a self-hosted team server and an Electron desktop app, and AI agents can edit designs through an MCP server. Current version: **0.1.1-alpha.20** — an early preview with known limitations; it is not a production-stability guarantee.
 
 > This wiki is the structured entry point to the codebase. It was written from the source at commits `ea20b14`–`6f3d74b` (2026-11-01) and cross-checked against code; where existing docs disagree with code, pages say so in **Note** callouts. The detailed dated logs in `docs/` remain the historical record — see [Docs Index](Docs-Index).
 
@@ -11,7 +11,7 @@
 | Build and run it in 5 minutes | [Getting Started](Getting-Started) |
 | Understand how the pieces fit | [Architecture Overview](Architecture-Overview) |
 | Find where something lives | [Repository Map](Repository-Map) |
-| Know the rules before touching UI | [Figma Parity Requirements](Figma-Parity-Requirements) |
+| Know the rules before touching UI | [Interface Design Guidelines](Interface-Design-Guidelines) |
 | See what's done and what's open | [Project Status and Roadmap](Project-Status-and-Roadmap) |
 | Decode a term | [Glossary](Glossary) |
 
@@ -47,7 +47,7 @@
 - [Testing and Verification](Testing-and-Verification) — Rust, Node, WASM, Playwright, acceptance scripts, evidence rules
 - [CI/CD and Releases](CI-CD-and-Releases) — workflows, versioning, signing, release checklist
 - [Contributing and Conventions](Contributing-and-Conventions) — PR process, code style, licensing
-- [Figma Parity Requirements](Figma-Parity-Requirements) — AGENTS.md rules, tokens, approved extensions
+- [Interface Design Guidelines](Interface-Design-Guidelines) — AGENTS.md rules, tokens, approved extensions
 - [Project Status and Roadmap](Project-Status-and-Roadmap) — implemented vs remaining, open B-items
 - [Docs Index](Docs-Index) — every existing doc and where the wiki covers it
 - [Glossary](Glossary)
@@ -76,7 +76,7 @@ flowchart LR
 6. **Teams exist only on the self-hosted server.** "Edit together" is ~1 s HTTP polling with server-side three-way merge — not WebSockets, not CRDT.
 7. **Agents use the same engine and rules.** MCP batches (≤ 200 ops) run on a scratch `Editor` and land as one undo step; `web/editor-api.js` is generated — run `npm run mcp:catalog` when the engine API changes.
 8. **The SVG Animator is a separate document type** that bypasses the Rust engine and exports SMIL.
-9. **Figma parity is a standing requirement** (AGENTS.md): inspect live Figma, use shared tokens and controls, no native `<select>`, never claim parity without evidence.
+9. **Use consistent, working controls:** follow the project’s interface requirements, shared tokens and components; distinguish visual checks from functional verification.
 10. **There is no automatic CI.** Run the full local check set and state your evidence in the PR; Windows releases are built by a manually dispatched workflow and are unsigned.
 
 ## Doc/code discrepancies found while writing this wiki
