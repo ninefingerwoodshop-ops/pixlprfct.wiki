@@ -79,7 +79,7 @@ Save a local `.fig` copy of a design archive, then use **Import design** on the 
 
 Unsupported features that only warn include masks (imported as plain layers), prototypes, layout guides, image color adjustments and custom crops, custom stroke endpoints, exposed component properties/slot metadata, and unsupported paints/effects (gray fill or omitted).
 
-> **Note:** [Design-file import guide](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/DESIGN_FILE_IMPORT.md) lists "variable/style bindings, component properties/variants" among content that may need rebuilding. Code imports local variables (with aliases), color/effect/text styles and variant sets (`library-data.js`; test "imported library variables, aliases, shared styles and variant sets remain reusable after merge"). Exposed component properties are still not imported, and unresolvable bindings fall back to saved values with a warning.
+> **Note:** Local variables (with aliases), color/effect/text styles and variant sets are imported (`library-data.js`; test "imported library variables, aliases, shared styles and variant sets remain reusable after merge"). Exposed component properties are still not imported, and unresolvable bindings fall back to saved values with a warning.
 
 ### Native validation and saving
 

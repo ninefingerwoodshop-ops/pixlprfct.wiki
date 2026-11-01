@@ -88,7 +88,6 @@ These are the most consequential mismatches; each is detailed on its page.
 | Simultaneous editing | README, roadmap, SELF_HOSTING: not implemented | Self-hosted "Edit together" via polling + three-way merge | [Teams…](Teams-Libraries-and-Collaboration) |
 | Paints & strokes | README: strokes centered; multi-paint, blend, alignment pending | Paint stacks (≤ 64), per-paint blend, inside/center/outside strokes implemented | [Styles…](Styles-Variables-and-Paints) |
 | Instance overrides | README: independent appearance overrides, push includes paints/effects | Appearance edits on instances are rejected outside slots | [Components…](Components-Variants-and-Slots) |
-| design-file import | Design-file import guide: variables/styles/variants may need rebuilding | Variables with aliases, styles and variant sets are imported | [Import…](Import-Design-Files) |
 | MCP tool count | MCP.md / matrix: 14 tools | 20 registered (14 + 6 opt-in installation tools) | [MCP Server](MCP-Server) |
 | MCP `--origin` | Not documented | Replaces (not extends) the allowed origins | [MCP Server](MCP-Server) |
 | Auto-update | DESKTOP.md: not implemented (one section) | Conditional Mac updater in `desktop/updates.cjs` | [Desktop App](Desktop-App) |
