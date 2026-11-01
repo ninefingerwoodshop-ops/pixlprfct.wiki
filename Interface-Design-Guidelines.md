@@ -36,8 +36,9 @@ selection, keyboard access, scrolling, zooming and persistence.
 
 Describe actual capabilities in PixlPrfct's own terms. Avoid marketing promises
 of cloning, identical appearance, complete equivalence or third-party affiliation.
-Use external product names when needed to identify a format, dependency or factual
-limitation. Preserve required license, copyright and attribution notices.
+Public product descriptions should name PixlPrfct, supported file extensions and
+concrete behavior without naming or comparing competing design software. Keep
+source identifiers accurate in engineering documentation. Preserve required license, copyright and attribution notices.
 
 Support performance, compatibility, security and availability claims with named
 checks and their limits. Label proposals separately from shipped functionality.

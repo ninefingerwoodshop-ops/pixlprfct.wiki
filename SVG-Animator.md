@@ -10,13 +10,13 @@ The SVG Animator is a separate design type (`design_type: "svg-animation"`) with
 | **Entry points** | `/editor/svg-animation.html?draft=<id>` (local) or `?cloud=<id>` → `start()` in `svg-animation.js`; export preview `/editor/svg-animation-preview.html` |
 | **Depends on** | `svg-path.js` (`parsePath`), `local-drafts.js`, `local-persistence.js`, `local-recovery.js`, `cloud-session.js`, `team-session.js`, `inspector-settings.js`, `inspector-dropdown.js`, `context-menu.js`, `icons.js`, `desktop-integration.js`; esbuild (preview bundle) |
 | **Used by** | Projects home (`design-browser.js` "New design → SVG Animation"), `project-navigation.js`, `editor-entry.js`, `cloud-files.js`, `app.js` (import redirect), `project-preview.js` (thumbnails) |
-| **Related docs** | [docs/SVG_ANIMATION.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/SVG_ANIMATION.md) (user workflow + verification log), [docs/DESKTOP.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/DESKTOP.md), [FIGMA_UI_REFERENCE.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/FIGMA_UI_REFERENCE.md) |
+| **Related docs** | [docs/SVG_ANIMATION.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/SVG_ANIMATION.md) (user workflow + verification log), [docs/DESKTOP.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/DESKTOP.md), [Interface reference log](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/FIGMA_UI_REFERENCE.md) |
 
 ## Responsibilities
 
 - Import and **sanitize** arbitrary SVG into a safe, canonical subset with stable element IDs (`sanitizeSvg`).
 - Hold a document of per-element, per-property **tracks** of keyframes with segment easing, and validate it (`validateAnimation`).
-- Provide a Figma-Motion-style docked **timeline**: multi-select, marquee, group drag with snapping, copy/paste, paste to another element, duplicate at playhead, reverse, retime, delete, and previous/next-keyframe navigation.
+- Provide a dedicated docked **timeline**: multi-select, marquee, group drag with snapping, copy/paste, paste to another element, duplicate at playhead, reverse, retime, delete, and previous/next-keyframe navigation.
 - Provide a right **inspector** for property values, keyframe easing (presets and a cubic-Bézier editor), selection timing, motion paths and morph nodes.
 - **Play back** in the editor by seeking a live DOM scene once per animation frame.
 - **Export** static SVG (first frame) or animated SVG. Interactive (hover or click) exports embed a small player.
@@ -160,7 +160,7 @@ A motion track adds its own outer wrapper (`translate(px py) rotate(angle)` samp
 
 ### Canvas transform handles (source update after alpha.19)
 
-PR #51 (`6f3d74b`) adds Figma-style selection handles on the canvas, implemented in [svg-animation-transform.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-transform.js) and wired by the controller as `transformEditor`.
+PR #51 (`6f3d74b`) adds selection handles on the canvas, implemented in [svg-animation-transform.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-transform.js) and wired by the controller as `transformEditor`.
 
 - **Geometry.** For the selected element the module reads `frame.getScreenCTM()` (the element's parent-space wrapper, exposed as `frames` by `animationScene`), removes the animation pose (`translate(x+origin) · rotate · scale · translate(-origin)`) and encloses the element's `getBBox()` in the animation's parent axes. For elements with their own imported rotation/skew this is an enclosing box, not an exact oriented box.
 - **Preview without commits.** During a drag, `animationScene().seek(time, overrides)` takes per-element property overrides so the scene previews the new pose without touching the document. Dragging pauses playback.
@@ -325,7 +325,7 @@ These come from docs/SVG_ANIMATION.md and the validation limits in code:
 - Easing control values are limited to 0–1, so overshoot, bounce and spring curves are not possible.
 - Morph cannot add or remove nodes, cannot match unrelated shapes automatically, cannot select multiple nodes, and cannot convert text or groups to paths.
 - There is no route-drawing tool. Routes must already exist as shapes.
-- There are no scroll or programmatic triggers. There is no Lottie, video or SVGator import or export.
+- There are no scroll or programmatic triggers. Video export and editable animation-project import are not supported.
 - Fonts are not embedded in exports. Arcs are converted to cubic curves for motion routes. Native SVG and preview path sampling use slightly different flattening tolerances; the tests accept ≤ 0.25 SVG units for curved motion and ≤ 0.03 for morph.
 - Interactive exports run only when the SVG is inline or embedded with `<object>`. Browsers do not run scripts in `<img>` or CSS backgrounds.
 - The cloud tests use a mocked API. No deployed multi-user server has been certified.
@@ -351,7 +351,7 @@ npx playwright test tests/browser/svg-animation.spec.mjs   # builds the editor a
 - [Web-Editor-Architecture](Web-Editor-Architecture): the shared modules (local drafts, cloud session, dropdowns, context menu)
 - [Document-Model-and-File-Format](Document-Model-and-File-Format): the `.pixl` envelope that this type reuses
 - [Prototyping-Behaviors-and-Controls](Prototyping-Behaviors-and-Controls): the main editor's Motion mode, which is a different feature
-- [Import-Figma-and-SVG](Import-Figma-and-SVG): SVG import into the *design* engine (`svg-import.js`), which is a separate path from `sanitizeSvg`
+- [Import-Design-Files](Import-Design-Files): SVG import into the *design* engine (`svg-import.js`), which is a separate path from `sanitizeSvg`
 - [Desktop-App](Desktop-App): the preview CSP and the packaged protocol
 - [Teams-Libraries-and-Collaboration](Teams-Libraries-and-Collaboration): editing leases
 - [Testing-and-Verification](Testing-and-Verification), [Build-System](Build-System)

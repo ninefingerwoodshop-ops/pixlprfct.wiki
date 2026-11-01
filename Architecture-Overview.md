@@ -121,7 +121,7 @@ sequenceDiagram
 
 ## Build pipeline in one line
 
-`npm run build:editor` = preloader → `wasm-pack build --target web --out-dir web/pkg` → generate `web/editor-api.js` → bundle Figma import worker → `scripts/build.mjs`. Everything downstream (tests, MCP, self-hosted server, desktop, Sites) imports `web/pkg`, so nothing works until this has run. See [Build System](Build-System).
+`npm run build:editor` = preloader → `wasm-pack build --target web --out-dir web/pkg` → generate `web/editor-api.js` → bundle design-file import worker → `scripts/build.mjs`. Everything downstream (tests, MCP, self-hosted server, desktop, Sites) imports `web/pkg`, so nothing works until this has run. See [Build System](Build-System).
 
 ## Security boundaries worth knowing
 
@@ -140,7 +140,7 @@ sequenceDiagram
 | Unknown fields dropped on load | serde | No `deny_unknown_fields`/forward-compat marker; SVG Animator docs must bypass the engine |
 | Unbounded server growth | `server/` | `live_versions`, `live_mutations`, notifications, content-addressed bodies are never pruned |
 | Silent commits from migrations | `web/app.js` `refresh()` | `enable_grid_containers()` can add an undo entry and clear redo |
-| Generated artifacts drift | `web/vendor/*`, `web/editor-api.js` | Rebuild after changing the Figma worker or SVG interaction player; `mcp:check` guards the catalog only |
+| Generated artifacts drift | `web/vendor/*`, `web/editor-api.js` | Rebuild after changing the design-import worker or SVG interaction player; `mcp:check` guards the catalog only |
 
 ## Related pages
 

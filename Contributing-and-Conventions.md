@@ -39,7 +39,7 @@ PRs are squash-merged with the PR number in the subject.
 
 The docs use deliberately careful status language. Match it:
 
-- **"Implemented"** = code exists and the cited local checks pass. It does **not** mean full Figma parity, an installed update, a merged branch, or a public release (from [CAPABILITY_MATRIX.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CAPABILITY_MATRIX.md)).
+- **"Implemented"** = code exists and the cited local checks pass. It does **not** mean complete workflow coverage, an installed update, a merged branch, or a public release (from [CAPABILITY_MATRIX.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CAPABILITY_MATRIX.md)).
 - Keep **source**, **packaged build**, **installed** and **published release** evidence separate.
 - Say "local" when something was only verified locally; name what was not tested (e.g., "real OS sleep not tested").
 - Never invent adoption, retention or participant data; synthetic test actors are labeled synthetic.

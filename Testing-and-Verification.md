@@ -1,6 +1,6 @@
 # Testing and Verification
 
-PixlPrfct's regression suite is overwhelmingly JavaScript: about 195 `node:test` files in `tests/` (roughly 1,000 `test()` cases) that exercise the compiled Rust/WASM engine, the editor modules, the MCP server and the server/cloud code, plus 11 Playwright specs that drive a real Chromium editor. The Rust crate itself has only **3** unit tests; engine behaviour is tested through the WASM bindings from Node. The single most important rule: in this project "verified" means a named check was actually run and its evidence recorded — local tests passing is reported separately from installed builds, shipped releases and Figma parity, and none of those is implied by the others.
+PixlPrfct's regression suite is overwhelmingly JavaScript: about 195 `node:test` files in `tests/` (roughly 1,000 `test()` cases) that exercise the compiled Rust/WASM engine, the editor modules, the MCP server and the server/cloud code, plus 11 Playwright specs that drive a real Chromium editor. The Rust crate itself has only **3** unit tests; engine behaviour is tested through the WASM bindings from Node. The single most important rule: in this project "verified" means a named check was actually run and its evidence recorded — local tests passing is reported separately from installed builds, shipped releases and interface verification, and none of those is implied by the others.
 
 ## At a glance
 
@@ -95,7 +95,7 @@ Counts are files and `test(` call sites per area (approximate; some files genera
 | Cloud API, self-host, teams, libraries, persistence | 23 | ~82 | `cloud-automatic`, `cloud-bodies`, `cloud-documents`, `cloud-history`, `cloud-session`, `libraries`, `library-lifecycle`, `library-overrides`, `local-libraries`, `local-drafts`, `local-persistence`, `recovery-store`, `project-file`, `project-navigation`, `loading-screen`, `static-build`, `self-host`, `self-host-preview`, `team-activity`, `team-collaboration`, `team-onboarding-operations`, `team-session`, `pilot-report` |
 | Components, variants, slots, instances, assets | 12 | ~65 | `asset-placement`, `assets`, `component-properties`, `component-selection`, `component-sort`, `component-swapping`, `components`, `instance-context`, `nested-components`, `push-overrides`, `slots`, `variants` |
 | Starter controls | 12 | ~54 | `button-`, `calendar-`, `checkbox-`, `file-`, `number-`, `password-`, `radio-`, `segmented-`, `switch-`, `textarea-starter`, `controls`, `starter-defaults` |
-| Import (Figma `.fig`, SVG) | 6 | ~53 | `figma-import`, `figma-layout-parity`, `svg-import`, `svg-use`, `svg-radial`, `svg-gradients` |
+| Import (`.fig`, SVG) | 6 | ~53 | `figma-import`, `figma-layout-parity`, `svg-import`, `svg-use`, `svg-radial`, `svg-gradients` |
 | Prototyping and behaviors | 9 | ~50 | `prototype`, `prototype-flows`, `-hover`, `-multiple`, `-overlays`, `-press`, `-timers`, `-transitions`, `behaviors` |
 | MCP and agent bridge | 6 | ~45 | `mcp-server`, `mcp-runtime`, `mcp-discovery`, `mcp-installation`, `agent-transport`, `live-editing` |
 | SVG Animator | 2 | ~36 | `svg-animation`, `svg-animation-keyframes` |
@@ -121,7 +121,7 @@ Notable suites:
 | [tests/cloud-db.mjs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/tests/cloud-db.mjs) `cloudDatabase()` | A Cloudflare **D1-compatible shim** over `node:sqlite` `DatabaseSync(':memory:')`. It executes every `drizzle/*.sql` migration in order, then exposes `prepare(q).bind(...).all()/first()/run()`, `batch()` (wrapped in `BEGIN`/`COMMIT`/`ROLLBACK`), `exec`, `close`. Used by `cloud-automatic`, `cloud-bodies`, `cloud-documents`, `cloud-history` to test `lib/documents.mjs` with real SQL |
 | `tests/helpers/team-fixture.mjs` `teamFixture({server, baseURL, sqlitePath})` | Builds a self-host config, connects the database, runs `migrateAuth`/`migrateDocuments`, optionally `startServer`, with synthetic accounts and in-memory mail |
 | `tests/helpers/export.mjs` `completeExport(runtime, args)` | Follows `pixlprfct_export` cursors until complete, asserting revision stability |
-| `tests/helpers/figma-library.mjs` `figmaLibraryFixture()` | Synthetic Figma library data |
+| `tests/helpers/figma-library.mjs` `figmaLibraryFixture()` | Synthetic imported library data |
 | `tests/fixtures/figma/*.fig` | Three small MIT-licensed `.fig` binaries from OpenFig (deflate + Zstandard archives, open vector network) — see its README |
 | `scripts/acceptance/complex-fixture.mjs` `complexFixture()` | Public, deterministic 5-page / 727-layer document with linked components, variants, a slot, text/effect/color styles and mode-dependent variables |
 | `mcp/projects.mjs` `initializeEngine()`, `createHeadlessEditor()`, `headlessOptions()` | Load WASM in Node with deterministic text metrics; used by tests, Playwright fixtures and acceptance scripts |
@@ -143,7 +143,7 @@ Notable suites:
 | --- | ---: | --- |
 | `editor.spec.mjs` | 13 | Projects create/reopen; stale-tab and conflict recovery; quota failure; Pages; text styles; shadow variables; slots; Motion dock; variants; set labels; layer rows |
 | `svg-animation.spec.mjs` | 42 | SVG Animator workflows |
-| `libraries.spec.mjs` | 4 | Publish/add/update/reopen; release file import; native Figma library import; live MCP library operations over a real WebSocket |
+| `libraries.spec.mjs` | 4 | Publish/add/update/reopen; release file import; native design-archive library import; live MCP library operations over a real WebSocket |
 | `daily-workflow.spec.mjs` | 2 | 727-layer complex round trip (lossless JSON after normalized import); **responsiveness gate** (p95 < 100 ms, `PIXL_PROFILE=1` attaches a CPU profile) |
 | `styles.spec.mjs` | 2 | Page Styles editors |
 | `library-overrides`, `live-editing`, `team`, `team-activity`, `team-onboarding`, `product-site` | 1 each | Author-approved overrides; two simulated co-editors; simulated team with restart/restore; activity; onboarding; `site/` page |
@@ -195,7 +195,7 @@ Alternatively `import {initializeEngine,createHeadlessEditor} from '../mcp/proje
 
 **Self-host / teams.** `teamFixture({server:true})` from `tests/helpers/team-fixture.mjs`.
 
-**Browser.** Import `{test, expect, fixture, seed, open, snapshot}` from `./fixtures.mjs`, seed a draft, open the editor, interact through accessible labels (`page.getByLabel`). Add a `snapshot()` only for reviewed Figma-matched UI; generate it with `npm run test:browser:update` on macOS and inspect the image.
+**Browser.** Import `{test, expect, fixture, seed, open, snapshot}` from `./fixtures.mjs`, seed a draft, open the editor, interact through accessible labels (`page.getByLabel`). Add a `snapshot()` only for reviewed interface states; generate it with `npm run test:browser:update` on macOS and inspect the image.
 
 New files named `tests/<area>.test.mjs` are picked up automatically by `npm test`; MCP tests should start with `mcp` to be included in `npm run mcp:check`.
 
@@ -203,18 +203,18 @@ New files named `tests/<area>.test.mjs` are picked up automatically by `npm test
 
 The rules come from [AGENTS.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/AGENTS.md), [CAPABILITY_MATRIX.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CAPABILITY_MATRIX.md) and [RELEASE_ACCEPTANCE.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/RELEASE_ACCEPTANCE.md):
 
-1. **"Implemented" = code exists and the cited local checks pass.** It does not mean complete Figma parity, an installed update, a merged branch or a public release (CAPABILITY_MATRIX header).
+1. **"Implemented" = code exists and the cited local checks pass.** It does not mean complete workflow coverage, an installed update, a merged branch or a public release (CAPABILITY_MATRIX header).
 2. **Visual checks do not establish feature completeness.** Do not present placeholders as finished or promise complete equivalence with another product. Screenshot baselines detect later regressions; they do not establish compatibility or legal clearance.
 3. **Keep evidence classes separate:** source change, local test pass, packaged build, locally installed build, published release. The capability matrix has separate columns (Engine/MCP, Interactive UI, Visual evidence, Installed/released).
 4. **Record PASS / FAIL / NOT RUN / NOT CERTIFIED explicitly**, with test counts and the location of raw logs (typically under git-ignored `.local/…`). A failing gate is reported as failing, not relaxed (e.g. the 2026-10-30 responsiveness FAIL at 199.2 ms p95 was recorded before the later 58.4 ms PASS).
 5. **Gap tally discipline:** `docs/TT-Design-System-Gaps.md` keeps completed items struck through with a dated resolution and evidence; local fixes are distinguished from shipped changes.
 6. **Proxies are named as proxies:** the timer-only idle test (`osSleepTested:false`) is not a sleep test; the latency test is "a frame-opportunity proxy, not input-to-photon"; Windows CI startup is "a startup check, not a full interactive test".
 
-[inspector-parity.json](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/inspector-parity.json) is a data record, not a test input: it lists Figma inspector sections observed per selection type (`observedSelections` for rectangle/arrow/text/image/frame/instance), what each pass added, `remainingObservedGaps` and `stillToInspect`, with status "Partial". No test reads it.
+[inspector-parity.json](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/inspector-parity.json) is a data record, not a test input: it lists inspector sections observed per selection type (`observedSelections` for rectangle/arrow/text/image/frame/instance), what each pass added, `remainingObservedGaps` and `stillToInspect`, with status "Partial". No test reads it.
 
 ### Release acceptance sequence
 
-From [RELEASE_ACCEPTANCE.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/RELEASE_ACCEPTANCE.md): (1) build + all gates + browser suite; (2) 727-layer complex round trip; (3) recovery simulations; (4) responsiveness p95 < 100 ms; (5) manual comparison with live Figma at the same panel width/scale; (6) packaged desktop build + real OS sleep probe; (7) participant pilot per [PILOT_PLAN.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/PILOT_PLAN.md).
+From [RELEASE_ACCEPTANCE.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/RELEASE_ACCEPTANCE.md): (1) build + all gates + browser suite; (2) 727-layer complex round trip; (3) recovery simulations; (4) responsiveness p95 < 100 ms; (5) manual interface checks at the recorded panel width and scale; (6) packaged desktop build + real OS sleep probe; (7) participant pilot per [PILOT_PLAN.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/PILOT_PLAN.md).
 
 ## Invariants and gotchas
 

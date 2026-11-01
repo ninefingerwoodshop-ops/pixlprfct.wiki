@@ -209,7 +209,7 @@ The feed is embedded in the app at build time and cannot be changed at runtime.
 
 ## Packaging
 
-The pipeline is: `npm run build:editor` (WASM, generated API, Figma importer bundle, SVG preview bundle) → [scripts/desktop/prepare.mjs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/scripts/desktop/prepare.mjs) → [scripts/desktop/build.mjs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/scripts/desktop/build.mjs) → electron-builder with [desktop/builder.config.cjs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/desktop/builder.config.cjs).
+The pipeline is: `npm run build:editor` (WASM, generated API, design-file importer bundle, SVG preview bundle) → [scripts/desktop/prepare.mjs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/scripts/desktop/prepare.mjs) → [scripts/desktop/build.mjs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/scripts/desktop/build.mjs) → electron-builder with [desktop/builder.config.cjs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/desktop/builder.config.cjs).
 
 `prepare.mjs` creates an isolated `.desktop/app/`:
 
@@ -256,7 +256,7 @@ The current state, per [CODE_SIGNING.md](https://github.com/ninefingerwoodshop-o
 - **Windows previews are unsigned.** The earlier SignPath Foundation application was not approved, and eligibility under the current source-available license must be reassessed.
 - Mac direct-download builds can be signed with the owner's Developer ID, but **public Mac installers still await notarization**. Local Mac installs are ad-hoc-signed test builds.
 - MAS submission has not been done.
-- Releases come from the manually dispatched GitHub workflow `.github/workflows/windows-prerelease.yml`. It builds the Windows packages, runs the desktop, signing, preferences and Figma-import tests, silently installs the app, checks that a main window appears, silently uninstalls it, and records `SHA256SUMS.txt` and `BUILD-PROVENANCE.json` (`signing: "unsigned"`). `.github/workflows/desktop.yml` ("Desktop test packages") builds Mac and Windows test packages as 14-day artifacts. Neither workflow publishes a release.
+- Releases come from the manually dispatched GitHub workflow `.github/workflows/windows-prerelease.yml`. It builds the Windows packages, runs the desktop, signing, preferences and design-file import tests, silently installs the app, checks that a main window appears, silently uninstalls it, and records `SHA256SUMS.txt` and `BUILD-PROVENANCE.json` (`signing: "unsigned"`). `.github/workflows/desktop.yml` ("Desktop test packages") builds Mac and Windows test packages as 14-day artifacts. Neither workflow publishes a release.
 
 ## Build and debug
 

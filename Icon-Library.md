@@ -176,7 +176,7 @@ After an icon change in Territory Track, run `--check`. Any unmapped reference n
 ## Related pages
 
 - [Canvas-Tools-and-Editing](Canvas-Tools-and-Editing): paste and SVG placement on the canvas
-- [Import-Figma-and-SVG](Import-Figma-and-SVG): `parseSvg`, the importer that turns inserted icons into layers
+- [Import-Design-Files](Import-Design-Files): `parseSvg`, the importer that turns inserted icons into layers
 - [Components-Variants-and-Slots](Components-Variants-and-Slots): starter controls that store icon names
 - [MCP-Server](MCP-Server): the `icons` reference topic
 - [Web-Editor-Architecture](Web-Editor-Architecture), [Build-System](Build-System)

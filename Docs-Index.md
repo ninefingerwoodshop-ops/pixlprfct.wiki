@@ -24,14 +24,14 @@ Every pre-existing document in the repo, what kind of document it is, and which 
 | [SECURITY.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/SECURITY.md) | Policy | Private advisory reporting | [Contributing and Conventions](Contributing-and-Conventions) |
 | [PROJECT_IDEAS.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/PROJECT_IDEAS.md) | Snapshot | Saved direction and resume notes (2026-10-28) | [Project Status and Roadmap](Project-Status-and-Roadmap) |
 | `roadmap.json` | Reference | Implemented/remaining scope, latest verification counts | [Project Status and Roadmap](Project-Status-and-Roadmap) |
-| `inspector-parity.json` | Reference | Observed Figma inspector controls per selection type | [Interface Design Guidelines](Interface-Design-Guidelines) |
+| `inspector-parity.json` | Reference | Observed inspector controls per selection type | [Interface Design Guidelines](Interface-Design-Guidelines) |
 | [LICENSE](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/LICENSE) | Policy | Pixel Perfect Community License 1.0 | [Contributing and Conventions](Contributing-and-Conventions) |
 
 ## `docs/`
 
 | File | Type | Summary | Wiki home |
 | --- | --- | --- | --- |
-| [FIGMA_UI_REFERENCE.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/FIGMA_UI_REFERENCE.md) | Reference/Log | Live-Figma measurements by feature; approved extensions | [Interface Design Guidelines](Interface-Design-Guidelines) |
+| [Interface reference log](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/FIGMA_UI_REFERENCE.md) | Reference/Log | Recorded live measurements by feature; approved extensions | [Interface Design Guidelines](Interface-Design-Guidelines) |
 | [CAPABILITY_MATRIX.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CAPABILITY_MATRIX.md) | Log | Status source for roadmap: engine / UI / visual / installed per capability | [Project Status and Roadmap](Project-Status-and-Roadmap), [Testing and Verification](Testing-and-Verification) |
 | [TT-Design-System-Gaps.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/TT-Design-System-Gaps.md) | Log | Running gap tally: A = TerritoryIQ token gaps, B = PixlPrfct limitations | [Project Status and Roadmap](Project-Status-and-Roadmap) |
 | [PROJECT_EVALUATION_2026-10-30.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/PROJECT_EVALUATION_2026-10-30.md) | Snapshot | Independent-style evaluation at alpha.10 with P1/P2 findings and follow-ups | [Project Status and Roadmap](Project-Status-and-Roadmap) |
@@ -50,7 +50,7 @@ Every pre-existing document in the repo, what kind of document it is, and which 
 | [TEAM_SIMULATION_2026-10-30.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/TEAM_SIMULATION_2026-10-30.md) | Log | Synthetic multi-actor acceptance | [Teams, Libraries and Collaboration](Teams-Libraries-and-Collaboration) |
 | [DESKTOP.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/DESKTOP.md) | Guide/Log | Electron build/run, per-alpha changes, privacy, security boundaries | [Desktop App](Desktop-App) |
 | [SVG_ANIMATION.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/SVG_ANIMATION.md) | Guide | SVG animator workflow and boundaries | [SVG Animator](SVG-Animator) |
-| [FIGMA_IMPORT.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/FIGMA_IMPORT.md) | Guide | `.fig` import support and limits | [Import: Figma and SVG](Import-Figma-and-SVG) |
+| [Design-file import guide](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/DESIGN_FILE_IMPORT.md) | Guide | `.fig` import support and limits | [Import: Design Files and SVG](Import-Design-Files) |
 | [CSS_EDITING.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CSS_EDITING.md) | Guide | Per-layer CSS editing | [Layout, Auto Layout and Grid](Layout-Auto-Layout-and-Grid) |
 | [TEXT_EDITING.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/TEXT_EDITING.md) | Guide | Canvas text entry/creation behavior table | [Canvas Tools and Editing](Canvas-Tools-and-Editing) |
 | [development-behaviors.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/development-behaviors.md) | Guide | Development tab JavaScript behaviors | [Prototyping, Behaviors and Controls](Prototyping-Behaviors-and-Controls) |
@@ -61,8 +61,8 @@ Every pre-existing document in the repo, what kind of document it is, and which 
 | [LICENSING.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/LICENSING.md) | Policy | License intent, legacy MIT/Apache versions, third-party | [Contributing and Conventions](Contributing-and-Conventions) |
 | [SECURITY_CHECK_2026-10-30.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/SECURITY_CHECK_2026-10-30.md) | Snapshot | Focused local security check + audit follow-up | [CI/CD and Releases](CI-CD-and-Releases) |
 | [GRID_WORKFLOW_REVIEW.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/GRID_WORKFLOW_REVIEW.md) | Log | Hands-on grid walkthrough and follow-ups | [Layout, Auto Layout and Grid](Layout-Auto-Layout-and-Grid) |
-| [frames-auto-layout-comparison.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/frames-auto-layout-comparison.md) | Reference | Measured Figma frame/auto-layout behavior | [Layout, Auto Layout and Grid](Layout-Auto-Layout-and-Grid) |
-| [grouping-comparison.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/grouping-comparison.md) | Reference | Measured Figma grouping behavior | [Canvas Tools and Editing](Canvas-Tools-and-Editing) |
+| [frames-auto-layout-comparison.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/frames-auto-layout-comparison.md) | Reference | Measured frame/auto-layout behavior | [Layout, Auto Layout and Grid](Layout-Auto-Layout-and-Grid) |
+| [grouping-comparison.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/grouping-comparison.md) | Reference | Measured grouping behavior | [Canvas Tools and Editing](Canvas-Tools-and-Editing) |
 | [RIGHT_DRAWER_AUDIT.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/RIGHT_DRAWER_AUDIT.md) | Log | Inspector geometry audit | [Interface Design Guidelines](Interface-Design-Guidelines) |
 | [EFFECTS_GUIDES_AUDIT.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/EFFECTS_GUIDES_AUDIT.md) | Log | Effects and layout guides audit | [Styles, Variables and Paints](Styles-Variables-and-Paints) |
 | [accessibility-review-2026-10-26.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/accessibility-review-2026-10-26.md) | Snapshot | WCAG 2.1 A/AA audit and remaining work | [Testing and Verification](Testing-and-Verification) |

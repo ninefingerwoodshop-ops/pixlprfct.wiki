@@ -180,7 +180,7 @@ The dialog is `showCodeExport()` (File › Export project); app.js zips the resu
 
 ## SVG utilities: svg-path.js and svg-gradients.js
 
-These are **import-side** helpers, not export: `svg-path.js` (`parsePath`, `arcCubics` following the W3C arc implementation notes, `parseTransform`, `multiply`, `transformPoint`) and `svg-gradients.js` (`pathBounds` using true Bézier extrema for `objectBoundingBox`, `gradientResolver`) are used by `svg-import.js`, `svg-viewport.js` and the SVG Animator modules. See [Import-Figma-and-SVG](Import-Figma-and-SVG) and [SVG-Animator](SVG-Animator).
+These are **import-side** helpers, not export: `svg-path.js` (`parsePath`, `arcCubics` following the W3C arc implementation notes, `parseTransform`, `multiply`, `transformPoint`) and `svg-gradients.js` (`pathBounds` using true Bézier extrema for `objectBoundingBox`, `gradientResolver`) are used by `svg-import.js`, `svg-viewport.js` and the SVG Animator modules. See [Import-Design-Files](Import-Design-Files) and [SVG-Animator](SVG-Animator).
 
 ## How the three outputs stay consistent
 

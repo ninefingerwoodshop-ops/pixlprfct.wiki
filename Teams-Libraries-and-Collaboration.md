@@ -22,11 +22,11 @@ This page covers everything that lets more than one person work on PixlPrfct des
 | Notification inbox, preferences, opt-in email | Implemented |
 | Protected team libraries with maintainers, component grants, release notes, history, usage, pin, rollback, retire | Implemented |
 | Device libraries (IndexedDB) and `.pixllib` export/import | Implemented on all hosts |
-| Figma `.fig` library import | Snapshot only (see [Import-Figma-and-SVG](Import-Figma-and-SVG)) |
+| `.fig` library import | Snapshot only (see [Import-Design-Files](Import-Design-Files)) |
 | Character-level text merging / CRDT, WebSocket push | **Not implemented** (polling + whole-field merge) |
 | Canvas comment pins, spotlight/follow, voice | **Not implemented** (TEAM_WORKFLOWS.md) |
 | Public links, cross-workspace or anonymous sharing | **Not implemented** |
-| Live synchronization with Figma libraries | **Not implemented** |
+| Live synchronization with external source libraries | **Not implemented** |
 | Publishing a library that contains another library's instance or pattern | Refused by `librarySnapshot` |
 | Nested instance-swap overrides | **Not implemented** (README "Current limits") |
 | Any team feature on the Sites host | **Not implemented**; no routes exist |
@@ -274,7 +274,7 @@ flowchart LR
 - [Components-Variants-and-Slots](Components-Variants-and-Slots)
 - [Styles-Variables-and-Paints](Styles-Variables-and-Paints)
 - [MCP-Server](MCP-Server)
-- [Import-Figma-and-SVG](Import-Figma-and-SVG)
+- [Import-Design-Files](Import-Design-Files)
 
 ## Source of truth
 

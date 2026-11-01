@@ -31,7 +31,7 @@
 - [Components, Variants and Slots](Components-Variants-and-Slots) — mains/instances, overrides, swaps, sets, properties, slots
 - [Styles, Variables and Paints](Styles-Variables-and-Paints) — variables & modes, styles, paint stacks, strokes, effects
 - [Prototyping, Behaviors and Controls](Prototyping-Behaviors-and-Controls) — interactions, player, Motion, JS behaviors, starter controls
-- [Import: Figma and SVG](Import-Figma-and-SVG) — `.fig` worker pipeline, editable SVG import
+- [Import: Design Files and SVG](Import-Design-Files) — `.fig` worker pipeline, editable SVG import
 - [SVG Animator](SVG-Animator) — separate animation design type and SMIL export
 - [Icon Library](Icon-Library) — 679 MIT icons, font, Territory Track coverage
 
@@ -88,7 +88,7 @@ These are the most consequential mismatches; each is detailed on its page.
 | Simultaneous editing | README, roadmap, SELF_HOSTING: not implemented | Self-hosted "Edit together" via polling + three-way merge | [Teams…](Teams-Libraries-and-Collaboration) |
 | Paints & strokes | README: strokes centered; multi-paint, blend, alignment pending | Paint stacks (≤ 64), per-paint blend, inside/center/outside strokes implemented | [Styles…](Styles-Variables-and-Paints) |
 | Instance overrides | README: independent appearance overrides, push includes paints/effects | Appearance edits on instances are rejected outside slots | [Components…](Components-Variants-and-Slots) |
-| Figma import | FIGMA_IMPORT.md: variables/styles/variants may need rebuilding | Variables with aliases, styles and variant sets are imported | [Import…](Import-Figma-and-SVG) |
+| design-file import | Design-file import guide: variables/styles/variants may need rebuilding | Variables with aliases, styles and variant sets are imported | [Import…](Import-Design-Files) |
 | MCP tool count | MCP.md / matrix: 14 tools | 20 registered (14 + 6 opt-in installation tools) | [MCP Server](MCP-Server) |
 | MCP `--origin` | Not documented | Replaces (not extends) the allowed origins | [MCP Server](MCP-Server) |
 | Auto-update | DESKTOP.md: not implemented (one section) | Conditional Mac updater in `desktop/updates.cjs` | [Desktop App](Desktop-App) |

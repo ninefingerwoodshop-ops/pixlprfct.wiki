@@ -44,7 +44,7 @@ flowchart LR
 | --- | --- |
 | 2026-10-23/24 | Initial commit; license, CI, Dependabot, security policy |
 | 2026-10-25 | Rust-powered browser editor + framework project exports (#2); editable project export (#4) |
-| 2026-10-27 | Figma layout parity, nested groups, starter controls, icon library (#13) |
+| 2026-10-27 | Layout behavior, nested groups, starter controls, icon library (#13) |
 | 2026-10-29 | Protected team libraries (#14); first desktop prerelease (#16); static-host build (#19); preloader (#23); project Trash (#24); admin console + DB setup (#25); private Supabase schemas (#27); effect styles (#28) |
 | 2026-10-30 | Performance + component authoring + MCP reliability (#29); Territory Track icon coverage (#30); component slots + frame enclosure (#31) |
 | 2026-10-31 | Product site + SVG animator + team workspace (#33); Community License; SVG animator in Windows preview (#38); alpha.16–18 with grouped keyframes, easing, timing, reuse, reverse, duplicate, snapping |
@@ -61,8 +61,8 @@ The [public roadmap](https://ninefingerwoodshop-ops.github.io/pixlprfct/roadmap.
 3. Broader SVG import and external vector clipboard interoperability
 4. Masks, Boolean operations, advanced corner smoothing, slices
 5. Direct drag grid-track reordering and multi-track selection
-6. Set-label overlap; slot rich descriptions / bulk authoring / native Figma slot metadata import
-7. Prototype parity: Smart Animate, sequential/conditional actions, drag and scroll interactions
+6. Set-label overlap; slot rich descriptions / bulk authoring / native design-archive slot metadata import
+7. Prototype parity: interpolated transitions, sequential/conditional actions, drag and scroll interactions
 8. Real-time simultaneous collaboration *(see note below)*
 9. PDF export; comprehensive accessibility and performance validation
 10. Complex-document edit latency; real installed-app OS-sleep acceptance
@@ -94,13 +94,13 @@ Recently closed (local): B36 stale-tab overwrite and B37 unload protection after
 From [PROJECT_EVALUATION_2026-10-30.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/PROJECT_EVALUATION_2026-10-30.md) and follow-ups:
 
 1. **Data safety first** — P1 same-file stale-tab overwrite and P2 missing unload protection were found and then fixed locally (B36/B37).
-2. **Figma fidelity is partial** — structure and dark chrome are consistent; specific differences (Pages list placement, typography controls at the time) were concrete gaps.
+2. **Interface verification is partial** — the evaluation records specific placement and typography-control gaps.
 3. **Performance** — improved (indexed pruning, raster cache), still above frame budget for complex documents.
 4. **Browser acceptance as a release gate** — Playwright suite and macOS baselines were added afterward; remote CI gates are currently disabled per CONTRIBUTING.
 
 ## Strategic direction (saved notes)
 
-[PROJECT_IDEAS.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/PROJECT_IDEAS.md) (2026-10-28) records retained direction: grid/flex responsive editing, components/starters/variables, and additional PixlPrfct-only tools on top of the Figma foundation. Treat it as resume notes, not a backlog of verified work.
+[PROJECT_IDEAS.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/PROJECT_IDEAS.md) (2026-10-28) records retained direction: grid/flex responsive editing, components/starters/variables, and additional PixlPrfct-only tools within the existing editing foundation. Treat it as resume notes, not a backlog of verified work.
 
 ## How status is maintained
 
@@ -108,7 +108,7 @@ From [PROJECT_EVALUATION_2026-10-30.md](https://github.com/ninefingerwoodshop-op
 | --- | --- |
 | `roadmap.json` | A capability is implemented or scope changes; keep `latestVerification` in sync with the matrix |
 | [CAPABILITY_MATRIX.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CAPABILITY_MATRIX.md) | After verification — split engine / UI / visual / installed-released columns |
-| `inspector-parity.json` | After inspecting Figma inspector controls for a selection type |
+| `inspector-parity.json` | After inspecting inspector controls for a selection type |
 | [TT-Design-System-Gaps.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/TT-Design-System-Gaps.md) | Any B-item change; append dated resolutions, never delete |
 | [RELEASE_ACCEPTANCE.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/RELEASE_ACCEPTANCE.md) | Per build acceptance runs |
 

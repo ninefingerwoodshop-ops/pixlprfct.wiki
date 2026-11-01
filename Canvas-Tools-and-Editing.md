@@ -10,7 +10,7 @@ The canvas editing layer turns pointer and keyboard input into document mutation
 | **Entry points** | `canvas.onpointerdown/move/up`, `canvas.ondblclick`, the global `window` `keydown` listener (app.js ~line 1795), `copy`/`cut`/`paste` window listeners, `installToolbelt()` |
 | **Depends on** | WASM `Editor` (validation, history, hit testing, group/arrange/join/split/drop), [scene.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/scene.js) (`frameAt`, `paintBounds`, clipping), [layout-sizing.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/layout-sizing.js) (`sizingPatch`) |
 | **Used by** | Inspector panels, Layers panel, MCP/agent API ([editor-api.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/editor-api.js)) which calls the same `Editor` methods |
-| **Related docs** | [TEXT_EDITING.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/TEXT_EDITING.md), [grouping-comparison.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/grouping-comparison.md), [FIGMA_UI_REFERENCE.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/FIGMA_UI_REFERENCE.md), [README](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/README.md) "First milestone" |
+| **Related docs** | [TEXT_EDITING.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/TEXT_EDITING.md), [grouping-comparison.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/grouping-comparison.md), [Interface reference log](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/FIGMA_UI_REFERENCE.md), [README](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/README.md) "First milestone" |
 
 ## Responsibilities
 
@@ -80,7 +80,7 @@ flowchart LR
 ```
 
 - **Snapping** — `snapMovement(shapes, box, excluded, zoom, settings, axes, guides)` in [snapping.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/snapping.js) compares the moving box's start/center/end with every other shape's `paintBounds` within 6 screen pixels, then merges candidates from `snapGuides` ([guide-snap.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/guide-snap.js)) for visible layout guides of the frame under the box center (respecting clipping ancestors). If nothing snaps and `settings.grid` is on, the position rounds to `settings.increment` (0.1–1000, default 1). Settings come from `normalizeSnapping` and the Snapping dialog. The canvas hint says Alt or Control bypasses snapping; Shift locks movement to the dominant axis. Snap lines are drawn by `drawSnapGuides` (pink dashed).
-- **Resize** — [resizing.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/resizing.js): `resizeHandles` (4 corners + 4 edges), `resizeHandleAt` works in the layer's local (unrotated) space, `resizeBox` clamps to ≥1 px, `resizeWorldBox` maps back to world coordinates for rotated layers. `fixedResize(shape, widthChanged, heightChanged)` switches only the edited axis to Fixed sizing (via `sizingPatch`), matching Figma. Controls with hug height only expose middle handles (`hasHugControlHeight`). Multi-selection resize is proportional only (README "Current limits").
+- **Resize** — [resizing.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/resizing.js): `resizeHandles` (4 corners + 4 edges), `resizeHandleAt` works in the layer's local (unrotated) space, `resizeBox` clamps to ≥1 px, `resizeWorldBox` maps back to world coordinates for rotated layers. `fixedResize(shape, widthChanged, heightChanged)` switches only the edited axis to Fixed sizing (via `sizingPatch`), following the sizing rules. Controls with hug height only expose middle handles (`hasHugControlHeight`). Multi-selection resize is proportional only (README "Current limits").
 - **Rotate** — [rotation.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/rotation.js): angles are counter-clockwise degrees around the center, normalized to [-180,180). `rotationHandleAt` is a 24 px zone just outside each corner. `rotateFromDrag(s,start,end,snap)` and `rotateToAngle` (inspector) both clear `fill_width/fill_height`. Rust mirrors this in `Shape::visual_bounds` / `unrotate_point` ([src/rotation.rs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/src/rotation.rs)). Group bounds (`groups::fit`) and layout use visual bounds. Per [frames-auto-layout-comparison.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/frames-auto-layout-comparison.md), rotating frames/groups and rotated Fill sizing were initially rejected; `tests/container-rotation.test.mjs` now covers container rotation, so verify current behavior there before relying on the doc.
 - **Rectangle transforms** — [rectangle-actions.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/rectangle-actions.js): `transformRectangle(shape,'rotate'|'horizontal'|'vertical')` bakes quarter-turns and flips into geometry, asymmetric radii and gradient coordinates; `rectangleToVector` converts to a closed `pen` path using the κ = 4(√2−1)/3 circle approximation for corners.
 
@@ -129,7 +129,7 @@ Typography lives in [web/typography.js](https://github.com/ninefingerwoodshop-op
 - `fit(shapes, index, children)` sizes a group to the union of visible children's visual bounds (all hidden → 0×0) and rebases the subtree when a rotated group's origin changes.
 - `prune_empty(document)` runs in every `commit`, removing groups that lost their last child (cascading).
 
-Group resize behavior is in `layout::reflow`'s `geometry()`: a group scales its children (`Constraint::Scale`), while constraints of children inside groups resolve against the enclosing frame. Figma measurements behind these rules are in [grouping-comparison.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/grouping-comparison.md).
+Group resize behavior is in `layout::reflow`'s `geometry()`: a group scales its children (`Constraint::Scale`), while constraints of children inside groups resolve against the enclosing frame. Recorded measurements behind these rules are in [grouping-comparison.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/grouping-comparison.md).
 
 ### Stacking and arrangement
 
@@ -291,11 +291,11 @@ Tests load the real WASM (`web/pkg/pixlprfct_core.js`), so run `npm run build:ed
 - Polygon/star point counts are fixed; no Boolean operations; no compound-path holes.
 - Multi-selection resize is proportional only; K Scale has no alternate anchors.
 - Marquee uses bounding-box intersection.
-- External Figma clipboard formats are not read.
+- External vector clipboard formats are not read.
 
 ## Related pages
 
-[Web-Editor-Architecture](Web-Editor-Architecture) · [Rust-Document-Engine](Rust-Document-Engine) · [Document-Model-and-File-Format](Document-Model-and-File-Format) · [Layout-Auto-Layout-and-Grid](Layout-Auto-Layout-and-Grid) · [Import-Figma-and-SVG](Import-Figma-and-SVG) · [Rendering-and-Export](Rendering-and-Export) · [Components-Variants-and-Slots](Components-Variants-and-Slots) · [Styles-Variables-and-Paints](Styles-Variables-and-Paints) · [Interface-Design-Guidelines](Interface-Design-Guidelines) · [Testing-and-Verification](Testing-and-Verification)
+[Web-Editor-Architecture](Web-Editor-Architecture) · [Rust-Document-Engine](Rust-Document-Engine) · [Document-Model-and-File-Format](Document-Model-and-File-Format) · [Layout-Auto-Layout-and-Grid](Layout-Auto-Layout-and-Grid) · [Import-Design-Files](Import-Design-Files) · [Rendering-and-Export](Rendering-and-Export) · [Components-Variants-and-Slots](Components-Variants-and-Slots) · [Styles-Variables-and-Paints](Styles-Variables-and-Paints) · [Interface-Design-Guidelines](Interface-Design-Guidelines) · [Testing-and-Verification](Testing-and-Verification)
 
 ## Source of truth
 

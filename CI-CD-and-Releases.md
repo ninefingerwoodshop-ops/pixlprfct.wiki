@@ -65,7 +65,7 @@ Manual (`workflow_dispatch`). Matrix `{macos-latest: mac, windows-latest: win}`,
 Manual, `windows-latest`, 35-minute timeout, `contents: read` only (no signing secrets, no release publishing).
 
 1. Checkout, Node 24, Rust + wasm target, `npm ci`, Electron runtime download.
-2. `npm run desktop:win` → `build:editor` (preloader, `wasm-pack`, catalog, Figma importer bundle, `scripts/build.mjs`) → `scripts/desktop/prepare.mjs` (stages `.desktop/app`) → `scripts/desktop/build.mjs --win` (NSIS + ZIP, x64).
+2. `npm run desktop:win` → `build:editor` (preloader, `wasm-pack`, catalog, design-file importer bundle, `scripts/build.mjs`) → `scripts/desktop/prepare.mjs` (stages `.desktop/app`) → `scripts/desktop/build.mjs --win` (NSIS + ZIP, x64).
 3. **Tests:** `node --test tests/desktop.test.mjs tests/desktop-signing.test.mjs tests/desktop-preferences.test.mjs tests/figma-import.test.mjs`.
 4. **Native check (PowerShell):** exactly one `*.exe`; silent install `/S /D=$RUNNER_TEMP\PixlPrfct-installed`; launch `PixlPrfct.exe`, wait 15 s, assert the process is alive and has a `MainWindowHandle`; close; run the single `*Uninstall*.exe /S`; assert `PixlPrfct.exe` is removed within 20 s. The log states: "This is a startup check, not a full interactive test."
 5. **Checksums and provenance:** requires exactly one `.exe` and one `.zip`; writes `releases/desktop/SHA256SUMS.txt` (lower-case SHA-256, two spaces, filename; UTF-8 without BOM) and `releases/desktop/BUILD-PROVENANCE.json`:
@@ -174,7 +174,7 @@ Derived from the workflows, scripts and the pattern of PRs #38/#41/#44/#47. Step
 - Workflows never publish releases and hold no signing credentials; the token is read-only. Keep it that way: CODE_SIGNING.md requires manual approval for any future signing request.
 - Artifacts expire after 14 days; a release must be cut from a run within that window or rebuilt.
 - The Windows workflow expects **exactly one** installer and **one** ZIP; adding an ARM64 target to the same run breaks the checksum step.
-- Tests in the prerelease workflow run after packaging and only cover desktop policy, signing configuration, preferences and Figma import — not the full suite.
+- Tests in the prerelease workflow run after packaging and only cover desktop policy, signing configuration, preferences and design-file import — not the full suite.
 - `package-lock.json` (root) and `server/package-lock.json` are committed and required by `npm ci` / `cache: npm` and the Docker build; keep them in sync with `package.json` changes.
 - Version strings in docs and site are manual; grep for the previous `alpha.N` before merging a release PR.
 

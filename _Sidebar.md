@@ -19,7 +19,7 @@
 - [Components, Variants & Slots](Components-Variants-and-Slots)
 - [Styles, Variables & Paints](Styles-Variables-and-Paints)
 - [Prototyping, Behaviors & Controls](Prototyping-Behaviors-and-Controls)
-- [Import: Figma & SVG](Import-Figma-and-SVG)
+- [Import: Design Files & SVG](Import-Design-Files)
 - [SVG Animator](SVG-Animator)
 - [Icon Library](Icon-Library)
 

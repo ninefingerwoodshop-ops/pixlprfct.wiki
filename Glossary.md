@@ -80,8 +80,8 @@ Terms used across the code, docs and this wiki, with the page that explains each
 
 | Term | Definition | Page |
 | --- | --- | --- |
-| **fig-kiwi** | Figma's binary `.fig` container; deflate/Zstandard chunks decoded with a hand-written Kiwi reader | [Import: Figma and SVG](Import-Figma-and-SVG) |
-| **Import review report** | Grouped conversion warnings shown before confirming a Figma import | [Import: Figma and SVG](Import-Figma-and-SVG) |
+| **fig-kiwi** | The binary `.fig` container; deflate/Zstandard chunks decoded with a hand-written Kiwi reader | [Import: Design Files and SVG](Import-Design-Files) |
+| **Import review report** | Grouped conversion warnings shown before confirming a design-file import | [Import: Design Files and SVG](Import-Design-Files) |
 
 ## SVG Animator
 

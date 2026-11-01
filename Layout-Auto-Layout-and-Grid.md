@@ -9,7 +9,7 @@ PixlPrfct resolves layout in Rust: [src/layout.rs](https://github.com/ninefinger
 | **Key files** | [src/layout.rs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/src/layout.rs), [src/grid.rs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/src/grid.rs), [src/frame_enclosure.rs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/src/frame_enclosure.rs), [src/guide_styles.rs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/src/guide_styles.rs), [web/auto-layout-inspector.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/auto-layout-inspector.js), [web/layout-sizing.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/layout-sizing.js), [web/layout-spacing.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/layout-spacing.js), [web/grid-controls.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/grid-controls.js), [web/grid-canvas.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/grid-canvas.js), [web/grid-areas.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/grid-areas.js), [web/layout-css.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/layout-css.js) |
 | **Entry points** | `Editor::auto_layout_selection` (Shift+A), `layout::reflow` (from `Editor::reflow_text` on every commit/preview), `Editor::grid_layout(id)`, `move_into_cells`, `move_into_before`, `shift_grid_track`/`move_grid_track`/`delete_grid_track`, `delete_grid_area`/`rename_grid_area`, `insert_enclosing_frame`, `move_and_enclose` |
 | **Depends on** | `Shape` fields `auto_layout: AutoLayout`, `layout_item: LayoutItem`, `constraints: Constraints`, `layout_grids`, `layout_media`, `layout_class`; text measurement via `Editor::set_text_measurer` |
-| **Used by** | Canvas tools (drag/drop into layouts), CSS canvas and HTML/framework export ([css-renderer.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/css-renderer.js)), components (instances inherit/override layout), Figma import (maps `stackMode`) |
+| **Used by** | Canvas tools (drag/drop into layouts), CSS canvas and HTML/framework export ([css-renderer.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/css-renderer.js)), components (instances inherit/override layout), design-file import (maps `stackMode`) |
 | **Related docs** | [frames-auto-layout-comparison.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/frames-auto-layout-comparison.md), [GRID_WORKFLOW_REVIEW.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/GRID_WORKFLOW_REVIEW.md), [CSS_EDITING.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CSS_EDITING.md), README "Stroke-aware auto layout", "Grid auto layout", "Compact auto-layout controls" |
 
 ## Data model
@@ -64,7 +64,7 @@ For each node after its children:
 
 1. Groups are fitted to their visible children (`groups::fit`) and return.
 2. Width/height are clamped by `limits()`: `min_*`/`max_*` from `layout_item`, but never below padding + included borders (`padding()`), so padding always imposes a minimum.
-3. **Hug is switched off** on an axis when (a) any flow child fills that axis (no wrap), (b) the layout wraps on its main axis, or (c) the frame itself is a Fill child of another layout. This mirrors Figma's rule that a Fill child disables parent hugging.
+3. **Hug is switched off** on an axis when (a) any flow child fills that axis (no wrap), (b) the layout wraps on its main axis, or (c) the frame itself is a Fill child of another layout. A Fill child therefore disables parent hugging on that axis.
 4. For flex: `flow()` = children that are not hidden and not `absolute`. `lines()` breaks items into rows using each item's `basis()` (fill items contribute their minimum, others their bounded visual size, plus margins). `track_bounds()` computes the extent from the lowest to the highest edge, so **negative gaps never shrink below the full child extent**. Hug size = main extent (or line stack for wrap) + padding; `cross_size()` uses ascent+descent when `text_baseline` is on.
 5. For grid: `grid::plan()` with the hug flags gives the size.
 6. `geometry()` writes the box. Children are translated with the frame when the frame has auto layout; otherwise each child is resolved through `constrain_axis()` with its constraints. Constraints inside groups resolve against the enclosing frame (`constraint_children` descends through groups), and a resized group scales its children (`Constraint::Scale`).
@@ -107,11 +107,11 @@ Absolute children (`layout_item.absolute`) and hidden children never participate
 - Padding: 10 for a single-object wrapper, 0 for groups, otherwise the smaller of the leading/trailing insets per axis (paired padding). Gap = average spacing (overlaps infer 0, not negative).
 - Aligned 2D arrangements (repeated anchors, non-overlapping tracks, including sparse/L-shaped sets and unequal cells) infer a fixed `grid` with equal `fr` tracks and explicit `grid_cell`s. Overlapping equal tiles get collision-resolved explicit cells and the frame grows.
 
-The measured Figma behaviors behind each rule are tabulated in [frames-auto-layout-comparison.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/frames-auto-layout-comparison.md); tests live in `tests/figma-layout-parity.test.mjs`. Alt+Shift+A (`removeAutoLayout`) sets `auto_layout` to `None` while keeping computed geometry.
+The recorded layout behaviors behind each rule are tabulated in [frames-auto-layout-comparison.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/frames-auto-layout-comparison.md); tests live in `tests/figma-layout-parity.test.mjs`. Alt+Shift+A (`removeAutoLayout`) sets `auto_layout` to `None` while keeping computed geometry.
 
 ## Frame enclosure
 
-[src/frame_enclosure.rs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/src/frame_enclosure.rs) implements Figma's "draw a frame around things" behavior:
+[src/frame_enclosure.rs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/src/frame_enclosure.rs) implements frame creation around existing layers:
 
 - `insert_enclosing_frame(json)` (Frame tool) inserts the frame and adopts **sibling roots** whose rotated corners are fully inside it (`contains`, using `unrotate_point`).
 - `move_and_enclose(json, parent, reparent)` commits a canvas move and adoption as one step when a moved frame now encloses siblings. The frontmost moved frame wins.
@@ -209,16 +209,16 @@ Rust has only three unit tests (`src/lib.rs` `mod tests`); layout is verified th
 
 ## Known limitations
 
-- Inference is a set of measured heuristics, not Figma's algorithm; arbitrary compositions may infer differently.
+- Inference is a set of measured heuristics, with documented limits; arbitrary compositions may infer differently.
 - Canvas breakpoints use frame width; general CSS media queries in custom layer CSS use the browser viewport.
-- Figma import maps horizontal/vertical stacks only; Figma grid layouts import with fixed positions.
+- design-file import maps horizontal/vertical stacks only; Imported grid layouts import with fixed positions.
 - Multi-track selection is not implemented.
 
 > **Note:** README "Grid auto layout" says direct drag reordering and direct track deletion of grid tracks are pending. Code has inspector drag reordering ([grid-track-sort.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/grid-track-sort.js)) and `Editor::delete_grid_track` (README's "Inspector and toolbar" section documents Delete row/column). Canvas-edge drag reordering of tracks is still not implemented.
 
 ## Related pages
 
-[Canvas-Tools-and-Editing](Canvas-Tools-and-Editing) · [Rust-Document-Engine](Rust-Document-Engine) · [Document-Model-and-File-Format](Document-Model-and-File-Format) · [Rendering-and-Export](Rendering-and-Export) · [Components-Variants-and-Slots](Components-Variants-and-Slots) · [Styles-Variables-and-Paints](Styles-Variables-and-Paints) · [Import-Figma-and-SVG](Import-Figma-and-SVG) · [Interface-Design-Guidelines](Interface-Design-Guidelines) · [Testing-and-Verification](Testing-and-Verification)
+[Canvas-Tools-and-Editing](Canvas-Tools-and-Editing) · [Rust-Document-Engine](Rust-Document-Engine) · [Document-Model-and-File-Format](Document-Model-and-File-Format) · [Rendering-and-Export](Rendering-and-Export) · [Components-Variants-and-Slots](Components-Variants-and-Slots) · [Styles-Variables-and-Paints](Styles-Variables-and-Paints) · [Import-Design-Files](Import-Design-Files) · [Interface-Design-Guidelines](Interface-Design-Guidelines) · [Testing-and-Verification](Testing-and-Verification)
 
 ## Source of truth
 
