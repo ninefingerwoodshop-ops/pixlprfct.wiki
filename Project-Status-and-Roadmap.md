@@ -1,17 +1,17 @@
 # Project Status and Roadmap
 
-**PixlPrfct is an early design and animation editor (v0.1.1-alpha.20, Windows preview release) with known limitations.** The project's own evaluation sets the priority as preserving users' work and proving complete daily workflows before adding breadth. This page consolidates status from `roadmap.json`, [CAPABILITY_MATRIX.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CAPABILITY_MATRIX.md), [PROJECT_EVALUATION_2026-10-30.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/PROJECT_EVALUATION_2026-10-30.md) and the [gap tally](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/TT-Design-System-Gaps.md) as of 2026-11-01.
+**PixlPrfct is an early design and animation editor (v0.1.1-alpha.21, Windows preview release) with known limitations.** The project's own evaluation sets the priority as preserving users' work and proving complete daily workflows before adding breadth. This page consolidates status from `roadmap.json`, [CAPABILITY_MATRIX.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CAPABILITY_MATRIX.md), [PROJECT_EVALUATION_2026-10-30.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/PROJECT_EVALUATION_2026-10-30.md) and the [gap tally](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/TT-Design-System-Gaps.md) as of 2026-11-01.
 
 ## At a glance
 
 | | |
 | --- | --- |
-| **Version** | `0.1.1-alpha.20` (`package.json`); Windows prerelease builds on GitHub Releases |
+| **Version** | `0.1.1-alpha.21` (`package.json`); Windows prerelease builds on GitHub Releases |
 | **Product direction** | Browser-first interface design, prototyping and vector animation |
 | **Completion policy** | Individual feature releases do not establish completeness or compatibility with every external workflow. |
-| **Implemented items** | 110 entries in `roadmap.json.implemented` |
+| **Implemented items** | 114 entries in `roadmap.json.implemented` |
 | **Remaining items** | 12 entries in `roadmap.json.remaining` |
-| **Last full verification** | 2026-10-30: 3 Rust + 978–985 JS tests, 20–23 Chromium scenarios, 10 reviewed macOS baselines, 100 commands / 51 models / 14 MCP tools in the catalog |
+| **Last full verification** | 2026-11-01: 3 Rust + 1,053 JS tests; 143 Chromium scenarios, plus 25 final panel/site checks; native panel drag/restart acceptance; production build, lint, types, generated API and Rust formatting/Clippy |
 | **Performance gate** | Latest recorded cross-environment p95: Linux 142–148.7 ms; macOS 219.3–221.4 ms, above the 100 ms target. Earlier local passing measurements do not close B33. |
 | **Human pilot** | Planned ([PILOT_PLAN.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/PILOT_PLAN.md)); **0 participants** so far |
 
@@ -48,7 +48,9 @@ flowchart LR
 | 2026-10-29 | Protected team libraries (#14); first desktop prerelease (#16); static-host build (#19); preloader (#23); project Trash (#24); admin console + DB setup (#25); private Supabase schemas (#27); effect styles (#28) |
 | 2026-10-30 | Performance + component authoring + MCP reliability (#29); Territory Track icon coverage (#30); component slots + frame enclosure (#31) |
 | 2026-10-31 | Product site + SVG animator + team workspace (#33); Community License; SVG animator in Windows preview (#38); alpha.16–18 with grouped keyframes, easing, timing, reuse, reverse, duplicate, snapping |
-| 2026-11-01 | Keyframe navigation (#48), Pause fix (#49), **alpha.19** published (#50); SVG canvas stretch/rotation handles (#51, source only — not in the alpha.19 package) |
+| 2026-11-01 | Keyframe navigation (#48), Pause fix (#49), **alpha.19** published (#50); SVG canvas stretch/rotation handles (#51, published in alpha.20) |
+
+| 2026-11-01 | **Alpha.21**: SVG Pen/Pencil, path edits, stage selection/movement, Add/Replace import, independent gradient animation, parent panel windows, icon docks and saved layouts; standalone Dev Log |
 
 See [CI/CD and Releases](CI-CD-and-Releases) for the per-release table.
 

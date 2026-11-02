@@ -14,17 +14,19 @@ The desktop app is an Electron 45 shell around the same static editor that ships
 
 ## Process model
 
-Electron runs one **main process** (`main.cjs`). Each window has a sandboxed **renderer** (`sandbox:true`, `contextIsolation:true`, `nodeIntegration:false`, `webviewTag:false`, `webSecurity:true`) with one of two **preload** scripts. `app.enableSandbox()` applies the sandbox to every renderer.
+Electron runs one **main process** (`main.cjs`). Each window has a sandboxed **renderer** (`sandbox:true`, `contextIsolation:true`, `nodeIntegration:false`, `webviewTag:false`, `webSecurity:true`) with one of three **preload** scripts. `app.enableSandbox()` applies the sandbox to every renderer.
 
-Every window is recorded in `windows: Map<webContentsId, {win, base, role}>`. There are three roles:
+Every window is recorded in `windows: Map<webContentsId, {win, base, role}>`. There are four roles:
 
 | Role | Loaded URL | Preload | Session partition | Gets |
 | --- | --- | --- | --- | --- |
-| `local` | `pixlprfct://app/` (project home) and `/editor/*` | `preload.cjs` | `persist:pixlprfct-local` | `window.pixlDesktop` (file open, pending file, connect dialog, menu commands, `onlineFonts` flag), `window.pixlMcp` |
+| `local` | `pixlprfct://app/` (project home) and `/editor/*` | `preload.cjs` | `persist:pixlprfct-local` | `window.pixlDesktop` (file open, pending file, connect dialog, menu commands, `onlineFonts` flag), `window.pixlMcp`; read-only `pixlPanels.onClosing` notification |
 | `connection` | `pixlprfct://app/desktop/connect.html`, a modal child window of 500×340 | `preload.cjs` (the URL is local) | `persist:pixlprfct-local` | Only `submitServer` and `closeConnect` succeed; the main process rejects every other local call for this role |
-| `remote` | `https://<team server>/…` (or a loopback `http://` address) | `preload-remote.cjs` | `persist:workspace-<sha256(origin)[0:24]>` | Menu commands, which the preload turns into DOM clicks, and `window.pixlMcp` |
+| `remote` | `https://<team server>/…` (or a loopback `http://` address) | `preload-remote.cjs` | `persist:workspace-<sha256(origin)[0:24]>` | Menu commands, which the preload turns into DOM clicks, and `window.pixlMcp`; read-only `pixlPanels.onClosing` notification |
 
-`createWindow(base, role, parent)` chooses the preload and session from `isLocalURL(base)`. Windows opened by a page (`window.open`) are re-created through `createWindow` with the **same role**, but only when they stay in the same workspace. Every other URL goes to the OS browser (`shell.openExternal`), and only for `http(s)` URLs without embedded credentials.
+| `panel` | Named same-workspace `/editor/panel.html` shell | `preload-panel.cjs` (empty) | Owner’s session | Adopted live controls; no native/MCP bridge or permission grants |
+
+`createWindow(base, role, parent)` chooses the preload and session from `isLocalURL(base)`. Allowlisted panel windows preserve their opener, receive the bridge-free panel preload, reject nested windows/redirects/webviews, and cannot navigate beyond their shell. Their native menu commands route to the owner. Other windows opened by a page (`window.open`) are re-created through `createWindow` with the **same role**, but only when they stay in the same workspace. Every other URL goes to the OS browser (`shell.openExternal`), and only for `http(s)` URLs without embedded credentials.
 
 ```mermaid
 flowchart TB
@@ -72,8 +74,9 @@ All renderer → main channels use `ipcRenderer.invoke` / `ipcMain.handle`. The 
 
 Preload surfaces:
 
-- `preload.cjs` exposes a frozen `pixlDesktop`: `platform`, `local:true`, `onlineFonts` (from the `--pixl-online-fonts=` additional argument), `openFile()`, `pendingFile()`, `connect()`, `submitServer(address)` (throws on `{ok:false}`), `closeConnect()` and `onCommand(cb)` (returns an unsubscribe function). It also exposes a frozen `pixlMcp.connections()`.
-- `preload-remote.cjs` exposes only `pixlMcp.connections()`. It handles `desktop:command` inside the preload: undo and redo inside text fields call `document.execCommand`, and otherwise it clicks `#open`, `#save`, `#undo` or `#redo` (falling back to `#home-import` for `open`). A remote page cannot call any native function other than MCP discovery.
+- `preload.cjs` exposes a frozen `pixlDesktop`: `platform`, `local:true`, `onlineFonts` (from the `--pixl-online-fonts=` additional argument), `openFile()`, `pendingFile()`, `connect()`, `submitServer(address)` (throws on `{ok:false}`), `closeConnect()` and `onCommand(cb)` (returns an unsubscribe function). It also exposes a frozen `pixlMcp.connections()` and the read-only `pixlPanels.onClosing(callback)` subscription used to preserve layouts during shutdown.
+- `preload-panel.cjs` exposes nothing. Panel controls call their existing owner callbacks; the owner alone handles native capabilities and persistence.
+- `preload-remote.cjs` exposes `pixlMcp.connections()` and a read-only `pixlPanels.onClosing(callback)` subscription. It handles `desktop:command` inside the preload: undo and redo inside text fields call `document.execCommand`, and otherwise it clicks `#open`, `#save`, `#undo` or `#redo` (falling back to `#home-import` for `open`). A remote page cannot call any native function other than MCP discovery.
 
 Renderer side, `installDesktop({importFile, report, commands})` in [web/desktop-integration.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/desktop-integration.js) does nothing in browsers (`!window.pixlDesktop?.local`). In the desktop app it:
 

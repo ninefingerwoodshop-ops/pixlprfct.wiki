@@ -21,6 +21,7 @@
 - [Prototyping, Behaviors & Controls](Prototyping-Behaviors-and-Controls)
 - [Import: Design Files & SVG](Import-Design-Files)
 - [SVG Animator](SVG-Animator)
+- [Panel Workspace](Panel-Workspace) — tear-outs, icons, side flyouts and saved layouts
 - [Icon Library](Icon-Library)
 
 **Platforms**

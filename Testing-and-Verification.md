@@ -1,6 +1,6 @@
 # Testing and Verification
 
-PixlPrfct's regression suite is overwhelmingly JavaScript: about 195 `node:test` files in `tests/` (roughly 1,000 `test()` cases) that exercise the compiled Rust/WASM engine, the editor modules, the MCP server and the server/cloud code, plus 11 Playwright specs that drive a real Chromium editor. The Rust crate itself has only **3** unit tests; engine behaviour is tested through the WASM bindings from Node. The single most important rule: in this project "verified" means a named check was actually run and its evidence recorded — local tests passing is reported separately from installed builds, shipped releases and interface verification, and none of those is implied by the others.
+PixlPrfct's regression suite is overwhelmingly JavaScript: 198 `node:test` files in `tests/` (1,053 tests in the alpha.21 release run) that exercise the compiled Rust/WASM engine, the editor modules, the MCP server and the server/cloud code, plus 22 Playwright specs that drive a real Chromium editor. The Rust crate itself has only **3** unit tests; engine behaviour is tested through the WASM bindings from Node. The single most important rule: in this project "verified" means a named check was actually run and its evidence recorded — local tests passing is reported separately from installed builds, shipped releases and interface verification, and none of those is implied by the others.
 
 ## At a glance
 
@@ -14,7 +14,7 @@ PixlPrfct's regression suite is overwhelmingly JavaScript: about 195 `node:test`
 flowchart TB
   subgraph Fast["Unit / integration (npm test)"]
     R["cargo test<br/>src/lib.rs mod tests (3)"]
-    N["node --test tests/*.test.mjs<br/>~195 files"]
+    N["node --test tests/*.test.mjs<br/>198 files"]
   end
   subgraph Gates["Static gates"]
     L[npm run lint]
@@ -23,7 +23,7 @@ flowchart TB
     C[generate-editor-api.mjs --check]
   end
   subgraph Browser["Browser (npm run test:browser)"]
-    P["Playwright, Chromium<br/>tests/browser/*.spec.mjs (11)<br/>port 4198, dist/ build"]
+    P["Playwright, Chromium<br/>tests/browser/*.spec.mjs<br/>port 4198, dist/ build"]
   end
   subgraph Accept["Acceptance (manual, long-running)"]
     I["test:idle (40 min real time)"]
@@ -248,3 +248,9 @@ From [RELEASE_ACCEPTANCE.md](https://github.com/ninefingerwoodshop-ops/pixlprfct
 - Config and helpers: [package.json](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/package.json) scripts, [playwright.config.mjs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/playwright.config.mjs), [tests/cloud-db.mjs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/tests/cloud-db.mjs), [tests/browser/fixtures.mjs](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/tests/browser/fixtures.mjs), `tests/helpers/`, `scripts/acceptance/`
 - Rust tests: `src/lib.rs` (`mod tests`)
 - Docs: [RELEASE_ACCEPTANCE.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/RELEASE_ACCEPTANCE.md), [CAPABILITY_MATRIX.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CAPABILITY_MATRIX.md), [PERFORMANCE.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/PERFORMANCE.md), [PILOT_PLAN.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/PILOT_PLAN.md), [AGENTS.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/AGENTS.md), [CONTRIBUTING.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/CONTRIBUTING.md), [inspector-parity.json](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/inspector-parity.json)
+
+## Alpha.21 coverage additions
+
+The full browser suite includes Design and SVG parent panels, collapsed icons and side flyouts, cursor-following tear-outs, restoration, direct stage picking/movement, Pen/Pencil, path topology, Add/Replace import, and independent gradient/object animation. See `tests/browser/design-panels.spec.mjs` and `tests/browser/svg-animation-*.spec.mjs`. Pure drawing/gradient/topology model checks live under `tests/svg-animation-*.test.mjs`.
+
+Native window acceptance uses `scripts/acceptance/panels-desktop.mjs` with a temporary profile. Release logs are retained locally under `.local/release-alpha21/`; public source/build provenance and package SHA-256 hashes accompany the GitHub release. Installed Windows startup verification does not imply full interactive native Windows coverage, real sleep/wake, or a human pilot.

@@ -76,14 +76,14 @@ Manual, `windows-latest`, 35-minute timeout, `contents: read` only (no signing s
 
 6. Upload artifact `PixlPrfct-windows-prerelease` (the `.exe`, `.zip`, `SHA256SUMS.txt`, `BUILD-PROVENANCE.json`; 14 days).
 
-Artifact names come from `desktop/builder.config.cjs` `artifactName: 'PixlPrfct-${version}-${os}-${arch}.${ext}'`, where `version` is copied from the root `package.json` into `.desktop/app/package.json` by `prepare.mjs`. Example: `PixlPrfct-0.1.1-alpha.19-win-x64.exe`.
+Artifact names come from `desktop/builder.config.cjs` `artifactName: 'PixlPrfct-${version}-${os}-${arch}.${ext}'`, where `version` is copied from the root `package.json` into `.desktop/app/package.json` by `prepare.mjs`. Example: `PixlPrfct-0.1.1-alpha.21-win-x64.exe`.
 
 ## Versioning
 
-- The single source of truth is `"version"` in [package.json](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/package.json) (currently **`0.1.1-alpha.19`**). The Electron app, artifact names, About dialog and `update-feed.mjs` all derive from it; `release-check.mjs` fails if a Mac bundle's `CFBundleShortVersionString` differs.
+- The single source of truth is `"version"` in [package.json](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/package.json) (currently **`0.1.1-alpha.21`**). The Electron app, artifact names, About dialog and `update-feed.mjs` all derive from it; `release-check.mjs` fails if a Mac bundle's `CFBundleShortVersionString` differs.
 - Scheme: `0.1.1-alpha.N`, incremented for every local desktop install and every public preview. Tags are `v` + version. The first public download was **`v0.1.0-alpha.1`** (MIT / Apache 2.0); from 0.1.1 the custom Community License applies.
 - `Cargo.toml` stays at `0.1.0` and the MCP server advertises `0.1.0`; they are not bumped with releases.
-- Version strings are also hand-maintained in `README.md`, `site/index.html`, `docs/DESKTOP.md`, `docs/SVG_ANIMATION.md` and status docs. `roadmap.json` `desktopVersion` is stale at `0.1.1-alpha.12`; the site's stylesheet cache-buster is `styles.css?v=20261031-alpha17`.
+- Version strings are also hand-maintained in `README.md`, `site/index.html`, `docs/DESKTOP.md`, `docs/SVG_ANIMATION.md` and status docs. `roadmap.json.currentRelease` identifies the public preview; older `desktopVersion` fields describe the installed build used for historical acceptance and must not be relabeled. Update `site/dev-log.html` and the wiki for each release.
 
 ## Release history
 
@@ -101,6 +101,9 @@ Built from [`gitlog`](#source-of-truth) titles and the dated sections of [DESKTO
 | v0.1.1-alpha.17 | 2026-10-31 | Public Windows prerelease | `5661704` #44 | Keyframe reuse (#42), reversal (#43) |
 | v0.1.1-alpha.18 | 2026-10-31 | Public Windows prerelease | `441e789` #47 | Keyframe duplication (#45), snapping (#46) |
 | v0.1.1-alpha.19 | 2026-11-01 | Public Windows prerelease | built from `ea20b14`, merged as `e97e25e` (#50, identical tree) | Keyframe navigation (#48), Pause fix (#49) |
+
+| v0.1.1-alpha.20 | 2026-11-01 | Public Windows prerelease | built from `c59178a`, merged as `ffbea1a` (#52, identical tree) | Canvas stretch and rotation handles |
+| v0.1.1-alpha.21 | 2026-11-01 | Windows prerelease | Exact source and build run recorded in release `BUILD-PROVENANCE.json` | SVG drawing, gradients, parent panel workspace; website Dev Log |
 
 > **Note:** alpha.8 and alpha.9 are not mentioned in any document or commit title. Alpha.19 was published from `ea20b14` (manual Windows build `41312336745`; packages verified by SHA-256, provenance and source comparison) and merged as PR #50 (`e97e25e`) with the owner's override approval, per [SVG_ANIMATION.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/SVG_ANIMATION.md). Because Pages deploys on every push to `main`, README/site links to a release can go live before its assets exist — publish the release before merging site changes that link to it.
 
@@ -143,7 +146,7 @@ From [SECURITY_CHECK_2026-10-30.md](https://github.com/ninefingerwoodshop-ops/pi
 
 Derived from the workflows, scripts and the pattern of PRs #38/#41/#44/#47. Steps marked *(manual)* have no automation in the repo.
 
-1. **Merge the features.** All feature PRs are reviewed and merged to `main`. Their docs (e.g. `docs/SVG_ANIMATION.md`) say "local pending merge / not in alpha.N".
+1. **Collect the features.** Use already merged changes or include the reviewed feature work in the release PR. Their docs (e.g. `docs/SVG_ANIMATION.md`) say "local pending merge / not in alpha.N".
 2. **Run the local gates** on the merged `main` (see [Testing-and-Verification](Testing-and-Verification)): `npm run build`, `npm test`, `npm run lint`, `npm run typecheck`, `node scripts/generate-editor-api.mjs --check`, `cargo fmt --all --check`, `cargo clippy --all-targets --all-features -- -D warnings`, `npm run test:browser`. Record PASS/FAIL with counts.
 3. **Create a release branch and bump the version:** `npm version 0.1.1-alpha.<N> --no-git-tag-version` (updates `package.json` and the lockfile if present).
 4. **Update user-facing references** in the same PR:

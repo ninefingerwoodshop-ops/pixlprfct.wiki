@@ -1,8 +1,11 @@
 # PixlPrfct Engineering Wiki
 
-**PixlPrfct (Pixel Perfect) is a browser-first editor for interface design, prototypes and vector animation, built on a Rust document engine compiled to WebAssembly.** The same editor runs as a static site, a Cloudflare/Sites app, a self-hosted team server and an Electron desktop app, and AI agents can edit designs through an MCP server. Current version: **0.1.1-alpha.20** — an early preview with known limitations; it is not a production-stability guarantee.
+**PixlPrfct (Pixel Perfect) is a browser-first editor for interface design, prototypes and vector animation, built on a Rust document engine compiled to WebAssembly.** The same editor runs as a static site, a Cloudflare/Sites app, a self-hosted team server and an Electron desktop app, and AI agents can edit designs through an MCP server. Current version: **0.1.1-alpha.21** — an early preview with known limitations; it is not a production-stability guarantee.
 
 > This wiki is the structured entry point to the codebase. It was written from the source at commits `ea20b14`–`6f3d74b` (2026-11-01) and cross-checked against code; where existing docs disagree with code, pages say so in **Note** callouts. The detailed dated logs in `docs/` remain the historical record — see [Docs Index](Docs-Index).
+
+
+Alpha.21 adds SVG Pen/Pencil and path editing, independent gradient animation, Add/Replace import, and shared panel windows. Follow the [Dev Log](https://ninefingerwoodshop-ops.github.io/pixlprfct/dev-log.html) or [download the preview](https://github.com/ninefingerwoodshop-ops/pixlprfct/releases/tag/v0.1.1-alpha.21).
 
 ## Start here
 
@@ -33,6 +36,7 @@
 - [Prototyping, Behaviors and Controls](Prototyping-Behaviors-and-Controls) — interactions, player, Motion, JS behaviors, starter controls
 - [Import: Design Files and SVG](Import-Design-Files) — `.fig` worker pipeline, editable SVG import
 - [SVG Animator](SVG-Animator) — separate animation design type and SMIL export
+- [Panel Workspace](Panel-Workspace) — tear-outs, icons, side flyouts and saved layouts
 - [Icon Library](Icon-Library) — 679 MIT icons, font, Territory Track coverage
 
 ### Platforms and services

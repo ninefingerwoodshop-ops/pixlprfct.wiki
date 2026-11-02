@@ -32,6 +32,7 @@ Every pre-existing document in the repo, what kind of document it is, and which 
 | File | Type | Summary | Wiki home |
 | --- | --- | --- | --- |
 | [Interface reference log](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/FIGMA_UI_REFERENCE.md) | Reference/Log | Recorded live measurements by feature; approved extensions | [Interface Design Guidelines](Interface-Design-Guidelines) |
+| [DETACHABLE_PANELS.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/DETACHABLE_PANELS.md) | Guide/Log | Parent windows, icon docks, side flyouts, saved layouts and verification | [Panel Workspace](Panel-Workspace) |
 | [CAPABILITY_MATRIX.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/CAPABILITY_MATRIX.md) | Log | Status source for roadmap: engine / UI / visual / installed per capability | [Project Status and Roadmap](Project-Status-and-Roadmap), [Testing and Verification](Testing-and-Verification) |
 | [TT-Design-System-Gaps.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/TT-Design-System-Gaps.md) | Log | Running gap tally: A = TerritoryIQ token gaps, B = PixlPrfct limitations | [Project Status and Roadmap](Project-Status-and-Roadmap) |
 | [PROJECT_EVALUATION_2026-10-30.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/PROJECT_EVALUATION_2026-10-30.md) | Snapshot | Independent-style evaluation at alpha.10 with P1/P2 findings and follow-ups | [Project Status and Roadmap](Project-Status-and-Roadmap) |
@@ -79,3 +80,7 @@ Every pre-existing document in the repo, what kind of document it is, and which 
 ## Related pages
 
 [Home](Home) · [Repository Map](Repository-Map) · [Project Status and Roadmap](Project-Status-and-Roadmap)
+
+## Public development journal
+
+[Dev Log](https://ninefingerwoodshop-ops.github.io/pixlprfct/dev-log.html) is the dated release journal; [Roadmap](https://ninefingerwoodshop-ops.github.io/pixlprfct/roadmap.html) separates available work from proposed features. Source: [site/dev-log.html](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/site/dev-log.html).

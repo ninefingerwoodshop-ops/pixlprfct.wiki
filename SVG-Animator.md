@@ -2,6 +2,28 @@
 
 The SVG Animator is a separate design type (`design_type: "svg-animation"`) with its own page, `web/svg-animation.html`. It imports a static SVG, animates its elements on independent per-property keyframe tracks, and exports a native animated SVG (SMIL). It does **not** use the Rust engine or the shape serializer. The document keeps `shapes: []`, and all animation data lives in a versioned `svg_animation` member that only the `web/svg-animation-*.js` modules understand. The key fact: the editor preview and the exported file are built by the same function, `animationScene()` in `svg-animation-svg.js`. Preview and export agree because they share that code, so change it carefully.
 
+## Alpha.21 drawing and workspace update
+
+The [Windows alpha.21 preview](https://github.com/ninefingerwoodshop-ops/pixlprfct/releases/tag/v0.1.1-alpha.21) includes Pen and Pencil drawing, direct stage selection, base-path editing, Add/Replace SVG import, independent gradient animation, and detachable parent panels. [Panel Workspace](Panel-Workspace) explains icon docks, side flyouts, separate windows and saved layouts. The [Dev Log](https://ninefingerwoodshop-ops.github.io/pixlprfct/dev-log.html) records releases separately from proposed roadmap work.
+
+### Drawing and editing paths
+
+- **Pen:** click for corners or drag for Bézier handles. A stroke appears immediately. Enter, Escape, **Finish path**, or switching to Select keeps an open path; **Discard** cancels it. Closing a loop is optional. An open path can supply a motion route.
+- **Pencil:** draw editable curves with 0–100% smoothing and round stroke ends; Shift constrains a straight line.
+- **Select:** click artwork on the stage, including near thin strokes. Drag to move, use Shift to constrain, and delete a selected path with the keyboard, palette or inspector. Removing an element also removes its animation. Undo restores both.
+- **Direct Selection:** move or nudge anchors/handles, insert a midpoint, remove anchors, change corner/smooth type, split or open a path, and join endpoints within the same element. Multi-node selection and joining separate objects remain future work.
+- Base edits preserve existing animation. A path with a Morph track uses the separate timed-node workflow; topology changes are rejected when they would invalidate animation.
+
+### Independent gradient animation
+
+Choose a linear or radial gradient for Fill or Stroke. Gradient rotation is independent of the object's Rotation animator. Stop colors, offsets and opacity can be keyframed. Preview, Undo, `.pixl` save/reopen and native animated SVG export share the same model.
+
+`fillGradientRotation` and `strokeGradientRotation` hold numeric angles. `fillGradient` and `strokeGradient` hold ordered stop arrays; every key in one track must contain the same number of stops. Imported inherited paint and supported named/HSL/currentColor stop values are normalized for editing. Solid color tracks remain separate properties.
+
+### Add or replace artwork
+
+**Import SVG** offers **Add** and **Replace**. Add preserves existing tracks and origins and remaps incoming IDs/references. Replace explicitly replaces the artwork and clears its animation. Both are atomic Undo operations with edit-permission and stale-document checks. Importing an exported animated SVG still imports static artwork; use `.pixl` to retain the editable timeline.
+
 ## At a glance
 
 | | |
@@ -64,6 +86,8 @@ The SVG Animator is a separate design type (`design_type: "svg-animation"`) with
 | `strokeWidth` | Stroke width | 0–10000 | `stroke-width` |
 | `strokeOffset` | Stroke offset | ±100000 | `stroke-dashoffset` |
 | `motionProgress` | Path progress (%) | 0–100 | `animateMotion` along `track.motion.d` |
+| `fillGradientRotation`, `strokeGradientRotation` | Gradient rotation | degrees ±36000 | gradient transform, independent of object wrappers |
+| `fillGradient`, `strokeGradient` | Gradient stops | ordered stop arrays, fixed count across keys | native gradient stop animation |
 | `morph` | Morph | node array (see below) | `d` attribute on a `<path>` |
 
 Values with `attribute` bind to the element itself. Values without one (`x`, `y`, `rotation`, `scale*`) bind to generated wrapper groups. `motion: true` and `morph: true` mark the special cases.
@@ -93,6 +117,10 @@ A morph value is `[{closed, points:[[ax,ay, inx,iny, outx,outy], …]}, …]`: e
 
 | File | Role |
 | --- | --- |
+| [svg-animation-drawing.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-drawing.js), [drawing model](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-drawing-model.js), [picking](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-picking.js) | Pen/Pencil, anchor editing and topology, stage selection and movement. |
+| [svg-animation-gradient-inspector.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-gradient-inspector.js), [gradient model](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-gradient-model.js), [gradients](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-gradients.js) | Paint controls, stop validation/interpolation, gradient definitions and scene bindings. |
+| [svg-animation-import.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-import.js), [import dialog](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-import-dialog.js) | Add/Replace operations, reference remapping and import choices. |
+| [detachable-panels.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/detachable-panels.js), [panel-docks.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/panel-docks.js), [editor-dom.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/editor-dom.js) | Shared parent windows, icon strips and flyouts, cross-window live-control lookup. |
 | [svg-animation.html](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation.html) | Shell page: loads the shared UI CSS, `motion.css` and `svg-animation.css`, then `svg-animation.js`. `start()` builds all other markup. |
 | [svg-animation.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation.js) | Controller. Owns the module state (`doc`, `selected`, `currentTime`, `running`, `history`/`future`). Handles routing and loading (`start`), `commit`, `undo`, `play`/`stop`/`seek`, `render`, the layer list, the inspector (`propertyRow`, `morphInspector`, motion-path picker, easing and timing sections), import (`importSvg`, `importProject`), `example()`, `addShape`, `deleteElement`, local/cloud persistence and desktop hookup. |
 | [svg-animation-model.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-model.js) | Pure data model: `properties`, `easings`, `validateAnimation`, `validValue`, `eased`, `trackValue`, `putKey`, `deleteKey`, `moveKey`, `resizeDuration`, `exportKeys`, `validateMotionPath`, `setMotionPath`. No DOM access, so tests import it under Node. |
@@ -103,7 +131,7 @@ A morph value is `[{closed, points:[[ax,ay, inx,iny, outx,outy], …]}, …]`: e
 | [svg-animation-nodes.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-nodes.js) | `installMorphNodes(...)`: on-canvas overlay of anchors and handles, with pointer drag, keyboard nudging (1 unit; 10 with Shift) and Escape to cancel. |
 | [svg-animation-path.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-path.js) | `pathKinds`, `pathGeometry`, `captureMotionPath`, `pathSampler` (uses `getPointAtLength` and computes a tangent angle for auto-rotate). |
 | [svg-animation-svg.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-svg.js) | `sanitizeSvg`, `animationLayers`, `baseValue`, `animationScene` (wrapper construction and `seek`), `animatedSvg` (export serializer), `normalizeSvgAnimation`. |
-| [svg-animation-transform.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-transform.js) | *(Added after alpha.19, PR #51.)* Canvas transform handles: `installTransformHandles({host, read, start, preview, restore, change, report})` draws an SVG overlay (`#svg-selection`) with four corner resize handles, four full-edge stretch targets and four rotation targets just outside the corners; `resizedValues(values, bounds, origin, handle, delta, {center, uniform})` computes new `scaleX`/`scaleY` and re-anchors `x`/`y` so the opposite edge/corner (or the center with Alt) stays fixed. Edits only the existing parent-space properties (`x`, `y`, `rotation`, `scaleX`, `scaleY`); imported geometry is never rewritten. |
+| [svg-animation-transform.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-transform.js) | *(Included since alpha.20, PR #51.)* Canvas transform handles: `installTransformHandles({host, read, start, preview, restore, change, report})` draws an SVG overlay (`#svg-selection`) with four corner resize handles, four full-edge stretch targets and four rotation targets just outside the corners; `resizedValues(values, bounds, origin, handle, delta, {center, uniform})` computes new `scaleX`/`scaleY` and re-anchors `x`/`y` so the opposite edge/corner (or the center with Alt) stays fixed. Edits only the existing parent-space properties (`x`, `y`, `rotation`, `scaleX`, `scaleY`); imported geometry is never rewritten. |
 | [svg-animation-interactions.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-interactions.js) | `interactionClock` (playback state machine), `mountSvgInteraction` (event wiring scoped to one `<svg>`), `interactionScript` (serializes both into a `<script>`). Both functions are **self-contained on purpose** because their source text is copied into exported files. |
 | [svg-animation-export.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-export.js) | `installSvgExport(...)`: Export dialog with format, trigger, mouse-out, second-click and repeat options, a sandboxed preview iframe, and the Save settings and Download SVG actions. |
 | [svg-animation-preview.html](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-preview.html) / [svg-animation-preview.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-preview.js) | Preview document for the export dialog. The JS entry is bundled into `web/vendor/svg-animation-preview.js`. |
@@ -158,7 +186,7 @@ A motion track adds its own outer wrapper (`translate(px py) rotate(angle)` samp
 
 `play()` drives a `requestAnimationFrame` loop. It computes `currentTime` from `performance.now()`, wraps the time when `loop` is on, and calls `paint()` (which runs `preview.seek` and repositions the selection outline) along with `timeline.update()`. Pause stops at the current time, and the next Play resumes from there. **Go to start** stops playback and seeks to 0. `timeline.update()` changes the Play/Pause icon only when the label changes. Before PR #49 it replaced the icon on every frame, which detached the button's pointer target partway through a click.
 
-### Canvas transform handles (source update after alpha.19)
+### Canvas transform handles (included since alpha.20)
 
 PR #51 (`6f3d74b`) adds selection handles on the canvas, implemented in [svg-animation-transform.js](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/web/svg-animation-transform.js) and wired by the controller as `transformEditor`.
 
@@ -168,7 +196,7 @@ PR #51 (`6f3d74b`) adds selection handles on the canvas, implemented in [svg-ani
 - **Modifiers and keyboard.** Shift keeps proportions (resize) or snaps rotation to 15°; Alt/Option resizes from the center. Focused handles accept arrows (1 SVG unit / 1°, Shift ×10 / 15°).
 - **Cancellation.** Escape, pointer cancel, lost capture, leaving the window, seeking, selection change, play/undo, or losing the editing lease cancels the drag (`transformEditor.cancel()` is called from `commit`, `undo`, `seek`, `play` and `selectLayer`).
 - **Limits.** Scales stay within the model range 0.001–100; dragging past the opposite edge stops at the minimum instead of flipping. Handles hide during morph-node editing and are disabled in read-only shared files.
-- **Tests.** `tests/browser/svg-animation-transform.spec.mjs` (eight handle workflows). Not included in the published Windows alpha.19 package.
+- **Tests.** `tests/browser/svg-animation-transform.spec.mjs` (eight handle workflows). Included in Windows alpha.20 and later.
 
 ### Editing and history
 
@@ -274,7 +302,7 @@ Export settings in the dialog are kept in a `pending` copy. **Save settings** an
 
 ### Persistence
 
-- **Native file**: `downloadProject()` → `projectFile(snapshot)` produces `<name>.pixl` (JSON, 5 MB limit). **Download .pixl copy** sits in the left footer, and desktop Cmd/Ctrl+S maps to the same function. Importing a `.pixl` normalizes it and creates a **new local draft**. Importing an `.svg` replaces the artwork and clears the tracks. Importing an *exported* animated SVG brings back only static artwork, because the editable timeline lives only in `.pixl`.
+- **Native file**: `downloadProject()` → `projectFile(snapshot)` produces `<name>.pixl` (JSON, 5 MB limit). **Download .pixl copy** sits in the left footer, and desktop Cmd/Ctrl+S maps to the same function. Importing a `.pixl` normalizes it and creates a **new local draft**. Importing an `.svg` offers Add (preserve tracks) or Replace (clear tracks and origins). Importing an *exported* animated SVG brings back only static artwork, because the editable timeline lives only in `.pixl`.
 - **Local**: `LocalDrafts` and `LocalPersistence` (shared with the main editor) store the draft in `localStorage`, and per-tab recovery lives in `sessionStorage`. `localRecovery` renders conflict recovery in the footer.
 - **Cloud**: `CloudSession` performs revision-checked saves. Unsaved cloud edits are mirrored to `sessionStorage` under `pixlprfct.svg-cloud-recovery:<id>`. If the server body changed meanwhile, the page shows a 409-style conflict and offers **Save on this device** (copy to a local draft) or a download.
 - **Shared/team files**: when `record.collaboration` is set, `installSvgCloudEditing` creates a `TeamSession`. The user must **Start editing** (acquire the lease) before writes. `session.beforeWrite` throws a 423 when the file is not editable, and `writeHeaders` adds the lease headers. Files in simultaneous (`live`) editing mode are read-only here, because SVG timelines do not take part in the engine's merge protocol.
@@ -308,12 +336,12 @@ Export settings in the dialog are kept in a `pending` copy. **Save settings** an
 ## Invariants and gotchas
 
 - **One scene builder.** The editor preview, thumbnails (`project-preview.js` calls `animatedSvg(file, {animated:false})`), the export preview and downloads all go through `animationScene`. Do not special-case the editor.
-- **Element IDs are the track keys.** Track `element` values are sanitized `pxv<n>` IDs. Anything that rewrites the SVG must keep IDs stable (`sanitizeSvg` keeps existing `pxv` IDs). Replacing the artwork through **Import SVG** clears all tracks and origins.
+- **Element IDs are the track keys.** Track `element` values are sanitized `pxv<n>` IDs. Anything that rewrites the SVG must keep IDs stable (`sanitizeSvg` keeps existing `pxv` IDs). Choosing **Replace** in **Import SVG** clears all tracks and origins; **Add** preserves them and remaps incoming references.
 - **Easing is per outgoing segment.** Moving, reversing or duplicating keys must keep that relationship. The final key's easing has no effect until a key follows it.
 - **Duration never drops keys.** Shrinking past a key is an error, and paste, duplicate and retime never extend the duration.
 - **The model throws and the UI reports.** Controller callbacks go through `safe()` or `safely()`, which turn an `Error.message` into the `#svg-notice` toast and re-render.
 - **The clipboard is in memory and scoped to the tab**, and it is cleared when the artwork changes.
-- **Color tracks are 6-digit hex only.** Adding one to a gradient or `none` paint replaces that paint with a solid color.
+- **Solid color tracks are 6-digit hex only.** Gradient stop animation uses its own properties; adding a solid color track replaces that channel’s gradient or `none` paint.
 - **The preview bundle is a build artifact** checked into `web/vendor/` and copied to `public/editor/vendor/`. Do not hand-edit it.
 - **The Rust engine and MCP do not understand this type.** The MCP server (see [MCP-Server](MCP-Server)) does not edit SVG animation documents, and live collaboration, comments and libraries are not available here.
 
@@ -324,7 +352,7 @@ These come from docs/SVG_ANIMATION.md and the validation limits in code:
 - Limits: 2 MB of SVG source, 5,000 elements, 1,000 tracks, 200 keys per track, 60 s maximum duration, and a 5 MB `.pixl` file.
 - Easing control values are limited to 0–1, so overshoot, bounce and spring curves are not possible.
 - Morph cannot add or remove nodes, cannot match unrelated shapes automatically, cannot select multiple nodes, and cannot convert text or groups to paths.
-- There is no route-drawing tool. Routes must already exist as shapes.
+- Pen creates open paths that can be used as routes. A motion route is a snapshot; later path edits do not update an already assigned route.
 - There are no scroll or programmatic triggers. Video export and editable animation-project import are not supported.
 - Fonts are not embedded in exports. Arcs are converted to cubic curves for motion routes. Native SVG and preview path sampling use slightly different flattening tolerances; the tests accept ≤ 0.25 SVG units for curved motion and ≤ 0.03 for morph.
 - Interactive exports run only when the SVG is inline or embedded with `<object>`. Browsers do not run scripts in `<img>` or CSS backgrounds.
@@ -359,4 +387,4 @@ npx playwright test tests/browser/svg-animation.spec.mjs   # builds the editor a
 ## Source of truth
 
 - Code: `web/svg-animation*.js`, `web/svg-animation*.html`, `web/svg-animation.css`, `scripts/build.mjs` (preview bundle), `desktop/policy.cjs` and `server/index.mjs` (preview headers), `web/project-navigation.js` (routing)
-- Docs: [docs/SVG_ANIMATION.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/SVG_ANIMATION.md). It is a dated, changelog-style user guide that maps each feature to PR #37–#49 and alpha.15–alpha.19, records verification, and lists reference screenshots under `.local/svg-animation/`.
+- Docs: [docs/SVG_ANIMATION.md](https://github.com/ninefingerwoodshop-ops/pixlprfct/blob/main/docs/SVG_ANIMATION.md). It is a dated, changelog-style user guide that maps each feature to PR #37–#49 and alpha.15–alpha.21, records verification, and lists reference screenshots under `.local/svg-animation/`.
